@@ -113,6 +113,11 @@ function useEsCelular() {
 
 const Markdown =({ texto }: { texto: string }) => <ReactMarkdown components={markdownComponents}>{texto}</ReactMarkdown>;
 
+/** El queryFn lanza `Error("404: ...")` cuando la API contesta 404. */
+function esNoEncontrado(err: unknown) {
+  return err instanceof Error && err.message.startsWith("404:");
+}
+
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const queryClient = useQueryClient();
@@ -123,10 +128,16 @@ export default function BlogPost() {
     };
   }, [queryClient]);
 
-  const { data: post, isLoading } = useQuery<BlogPostType>({
+  // Sólo un 404 de la API significa que el artículo no existe. Cualquier otra falla (red lenta,
+  // arranque en frío, error 500) se reintenta y nunca muestra la página 404, porque esa pone
+  // "noindex" y Google sacaría del índice un artículo que sí existe.
+  const { data: post, isLoading, error } = useQuery<BlogPostType>({
     queryKey: [`/api/blog/${slug}`],
     enabled: !!slug,
+    retry: (intentos, err) => !esNoEncontrado(err) && intentos < 4,
+    retryDelay: (intento) => Math.min(1000 * 2 ** intento, 8000),
   });
+  const noExiste = esNoEncontrado(error);
 
   const { data: allPosts = [] } = useQuery<BlogPostType[]>({
     queryKey: ["/api/blog"],
@@ -177,7 +188,7 @@ export default function BlogPost() {
       : undefined,
   });
 
-  if (isLoading) {
+  if (isLoading || (!post && !noExiste)) {
     return (
       <div className="flex min-h-screen flex-col bg-background font-sans">
         <Navbar />
