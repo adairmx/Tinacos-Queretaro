@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { avisarIndexNow, urlsDeArticulo } from "@shared/indexnow";
 import { 
   insertBlogPostSchema, 
   insertAuthorSchema, 
@@ -107,6 +108,8 @@ export async function registerRoutes(
       const validatedData = insertBlogPostSchema.parse(req.body);
       const post = await storage.createBlogPost(validatedData);
       res.status(201).json(post);
+      // Sin await: el servidor sigue vivo y avisarIndexNow nunca lanza error.
+      void avisarIndexNow(urlsDeArticulo(post.slug));
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: "Invalid data", details: error.errors });
@@ -120,6 +123,7 @@ export async function registerRoutes(
     const id = req.params.id;
     try {
       const validatedData = insertBlogPostSchema.partial().parse(req.body);
+      const anterior = await storage.getBlogPostById(id);
       const post = await storage.updateBlogPost(id, validatedData);
       if (!post) {
         return res.status(404).json({ 
@@ -128,6 +132,7 @@ export async function registerRoutes(
         });
       }
       res.json(post);
+      void avisarIndexNow(urlsDeArticulo(post.slug, anterior?.slug));
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: "Datos inválidos", details: error.errors });
@@ -139,8 +144,10 @@ export async function registerRoutes(
 
   app.delete("/api/blog/:id", async (req, res) => {
     try {
+      const borrado = await storage.getBlogPostById(req.params.id);
       await storage.deleteBlogPost(req.params.id);
       res.status(204).send();
+      if (borrado) void avisarIndexNow(urlsDeArticulo(borrado.slug));
     } catch (error) {
       console.error("Error deleting blog post:", error);
       res.status(500).json({ error: "Failed to delete blog post" });

@@ -1,7 +1,7 @@
-import { useEffect } from "react";
 import { useParams, useLocation, Link } from "react-router-dom";
 import { useSeo } from "@/hooks/use-seo";
-import { citiesData, cityJsonLd } from "@shared/cities";
+import { citiesData } from "@shared/cities";
+import { ciudadLd, nombreCiudad, respuestaDirecta } from "@shared/seo";
 import { notaDePrecio, TERMINOS_PATH } from "@shared/terminos";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -25,8 +25,6 @@ import {
 import heroBg from "@assets/generated_images/clean_blue_water_surface_background.webp";
 import heroBgFallback from "@assets/generated_images/clean_blue_water_surface_background.png";
 
-const SCHEMA_ID = "local-seo-schema";
-
 export default function CityPage() {
   const { citySlug } = useParams<{ citySlug: string }>();
   const location = useLocation();
@@ -40,23 +38,9 @@ export default function CityPage() {
     title: city?.seoTitle,
     description: city?.seoDescription,
     path: `/${slug}`,
+    // El servidor ya los entrega; aquí cuentan al llegar navegando dentro del sitio.
+    jsonLd: city ? ciudadLd(city) : undefined,
   });
-
-  // El servidor ya entrega estos datos estructurados; aquí se crean al llegar navegando dentro del sitio.
-  useEffect(() => {
-    if (!city) return;
-
-    let script = document.getElementById(SCHEMA_ID) as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement("script");
-      script.id = SCHEMA_ID;
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-    script.text = JSON.stringify(cityJsonLd(city));
-
-    return () => document.getElementById(SCHEMA_ID)?.remove();
-  }, [city]);
 
   if (!city) {
     return (
@@ -175,6 +159,10 @@ export default function CityPage() {
               </h2>
               <p className="text-muted-foreground mt-2 max-w-xl mx-auto text-sm md:text-base">
                 Sin cargos ocultos ni sorpresas. Pago contra entrega al comprobar que tu depósito quedó impecable.
+              </p>
+              {/* Respuesta directa (qué, cuánto, dónde, cómo contratar): la que citan Google y los asistentes de IA. */}
+              <p className="text-foreground/80 mt-4 max-w-3xl mx-auto text-sm leading-relaxed">
+                {respuestaDirecta(nombreCiudad(city), city.slug)}
               </p>
             </div>
 

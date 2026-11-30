@@ -2,7 +2,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { desc } from 'drizzle-orm';
 import { db } from '../_lib/db.js';
 import { requireAdmin } from '../_lib/auth.js';
+import { waitUntil } from '@vercel/functions';
 import { blogPosts, insertBlogPostSchema } from '../../shared/schema.js';
+import { avisarIndexNow, urlsDeArticulo } from '../../shared/indexnow.js';
 
 export default async function handler(
   request: VercelRequest,
@@ -38,6 +40,8 @@ export default async function handler(
       const validatedData = insertBlogPostSchema.parse(body);
 
       const [newPost] = await db.insert(blogPosts).values(validatedData).returning();
+      // Avisa a Bing y demás después de responder; si falla, el artículo ya quedó guardado.
+      waitUntil(avisarIndexNow(urlsDeArticulo(newPost.slug)));
 
       return response.status(201).json(newPost);
     } catch (error) {

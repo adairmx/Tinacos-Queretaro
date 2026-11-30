@@ -24,9 +24,9 @@ export default function Footer() {
           <div>
             <h4 className="font-bold mb-4">Servicios</h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li><a href="#services" className="hover:text-white transition-colors">Lavado de Tinacos</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">Lavado de Cisternas</a></li>
-              <li><a href="#zones" className="hover:text-white transition-colors">Zonas de Cobertura</a></li>
+              <li><a href="/#services" className="hover:text-white transition-colors">Lavado de Tinacos</a></li>
+              <li><a href="/#services" className="hover:text-white transition-colors">Lavado de Cisternas</a></li>
+              <li><a href="/#zones" className="hover:text-white transition-colors">Zonas de Cobertura</a></li>
             </ul>
           </div>
           

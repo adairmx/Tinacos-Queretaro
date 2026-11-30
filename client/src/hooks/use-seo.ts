@@ -7,6 +7,9 @@ export const DEFAULT_IMAGE = `${SITE_URL}/opengraph.jpg`;
 export const absoluteUrl = (pathOrUrl: string) =>
   /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl}`;
 
+/** Mismo id que usan `api/page.ts` y `vite-plugin-seo.ts` para los datos estructurados de la página. */
+const LD_ID = "ld-pagina";
+
 interface SeoOptions {
   title?: string;
   description?: string;
@@ -63,7 +66,10 @@ export function useSeo({ title, description, path, image, type = "website", noin
 
     if (!jsonLdText) return;
 
+    // El servidor ya trae los datos de esta página (o de la anterior, si se llegó navegando): se reemplazan.
+    document.getElementById(LD_ID)?.remove();
     const script = document.createElement("script");
+    script.id = LD_ID;
     script.type = "application/ld+json";
     script.text = jsonLdText;
     document.head.appendChild(script);

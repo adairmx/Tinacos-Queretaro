@@ -15,7 +15,9 @@ import { AvisoEnArticulo, TarjetaServicio } from "@/components/blog/ServiceCta";
 import AdSenseBanner, { AD_SLOTS } from "@/components/blog/AdSenseBanner";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
-import { absoluteUrl, SITE_NAME, SITE_URL, useSeo } from "@/hooks/use-seo";
+import remarkGfm from "remark-gfm";
+import { useSeo } from "@/hooks/use-seo";
+import { articuloLd } from "@shared/seo";
 import { onCoverError } from "@/lib/coverImage";
 import { splitArticle } from "@/lib/splitArticle";
 import type { BlogPost as BlogPostType } from "@shared/schema";
@@ -77,6 +79,29 @@ const markdownComponents: Components = {
     </blockquote>
   ),
   hr: () => <hr className="my-10 border-slate-200" />,
+  // Tablas (precios, comparativas): en celular se desplazan de lado en vez de desbordar la página.
+  table: ({ node, children, ...props }) => (
+    <div className="my-8 overflow-x-auto rounded-2xl border border-slate-200">
+      <table {...props} className="w-full border-collapse text-left text-[15px] leading-6 text-slate-700">
+        {children}
+      </table>
+    </div>
+  ),
+  thead: ({ node, children, ...props }) => (
+    <thead {...props} className="bg-sky-50 font-heading text-slate-900">
+      {children}
+    </thead>
+  ),
+  th: ({ node, children, ...props }) => (
+    <th {...props} className="border-b border-slate-200 px-4 py-3 font-bold">
+      {children}
+    </th>
+  ),
+  td: ({ node, children, ...props }) => (
+    <td {...props} className="border-b border-slate-100 px-4 py-3 align-top">
+      {children}
+    </td>
+  ),
 };
 
 const ANUNCIOS = [AD_SLOTS.article1, AD_SLOTS.article2, AD_SLOTS.article3];
@@ -111,7 +136,11 @@ function useEsCelular() {
   return esCelular;
 }
 
-const Markdown =({ texto }: { texto: string }) => <ReactMarkdown components={markdownComponents}>{texto}</ReactMarkdown>;
+const Markdown = ({ texto }: { texto: string }) => (
+  <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+    {texto}
+  </ReactMarkdown>
+);
 
 /** El queryFn lanza `Error("404: ...")` cuando la API contesta 404. */
 function esNoEncontrado(err: unknown) {
@@ -169,23 +198,8 @@ export default function BlogPost() {
     path: slug ? `/blog/${slug}` : undefined,
     image: post?.image,
     type: "article",
-    jsonLd: post
-      ? {
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-          headline: post.title,
-          description: post.excerpt,
-          image: [absoluteUrl(post.image)],
-          datePublished: post.createdAt,
-          author: { "@type": "Organization", name: post.author },
-          publisher: {
-            "@type": "Organization",
-            name: SITE_NAME,
-            logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.png` },
-          },
-        }
-      : undefined,
+    // Los mismos datos que entrega el servidor (api/page.ts).
+    jsonLd: post ? articuloLd(post) : undefined,
   });
 
   if (isLoading || (!post && !noExiste)) {

@@ -2,7 +2,11 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { eq, or } from "drizzle-orm";
 import { db } from "../_lib/db.js";
 import { requireAdmin } from "../_lib/auth.js";
+import { waitUntil } from "@vercel/functions";
 import { blogPosts, insertBlogPostSchema } from "../../shared/schema.js";
+import { avisarIndexNow, urlsDeArticulo } from "../../shared/indexnow.js";
+
+const porIdOSlug = (identifier: string) => or(eq(blogPosts.id, identifier), eq(blogPosts.slug, identifier));
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { slug: identifier } = req.query;
@@ -27,6 +31,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (req.method === "PATCH") {
       if (!requireAdmin(req, res)) return;
       const validatedData = insertBlogPostSchema.partial().parse(req.body);
+      // El slug de antes: si cambia, también se avisa que la dirección vieja ya no existe.
+      const [anterior] = await db.select({ slug: blogPosts.slug }).from(blogPosts).where(porIdOSlug(identifier));
       const [post] = await db
         .update(blogPosts)
         .set(validatedData)
@@ -40,11 +46,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           message: `No se encontró el artículo con ID o Slug: [${identifier}]`
         });
       }
+      waitUntil(avisarIndexNow(urlsDeArticulo(post.slug, anterior?.slug)));
       return res.status(200).json(post);
     }
 
     if (req.method === "DELETE") {
       if (!requireAdmin(req, res)) return;
+      const [borrado] = await db.select({ slug: blogPosts.slug }).from(blogPosts).where(porIdOSlug(identifier));
+      if (borrado) waitUntil(avisarIndexNow(urlsDeArticulo(borrado.slug)));
       await db
         .delete(blogPosts)
         .where(or(eq(blogPosts.id, identifier), eq(blogPosts.slug, identifier)));

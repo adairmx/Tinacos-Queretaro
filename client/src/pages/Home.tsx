@@ -1,4 +1,5 @@
 import { useSeo } from "@/hooks/use-seo";
+import { DESCRIPCION_PORTADA, TITULO_PORTADA } from "@shared/seo";
 import Navbar from "@/components/sections/Navbar";
 import CitySuggestion from "@/components/CitySuggestion";
 import HeroClassic from "@/components/sections/HeroClassic";
@@ -14,9 +15,8 @@ import Reviews from "@/components/sections/Reviews";
 
 export default function Home() {
   useSeo({
-    title: "Lavado de Tinacos y Cisternas en Querétaro y México | MonsterCo",
-    description:
-      "Lavado y desinfección profesional de tinacos y cisternas con hidrolavadora. Precios fijos, cero anticipos y pago contra entrega en Querétaro y 12 ciudades de México.",
+    title: TITULO_PORTADA,
+    description: DESCRIPCION_PORTADA,
     path: "/",
   });
 

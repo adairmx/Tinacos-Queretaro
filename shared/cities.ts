@@ -506,35 +506,3 @@ export function cityForLocation(country?: string, region?: string, cityName?: st
   const slug = CITY_BY_REGION[region.toUpperCase()];
   return slug === "edomex" && cityName && TOLUCA_AREA.test(cityName) ? "toluca" : slug;
 }
-
-/** Datos estructurados de negocio local de una ciudad, iguales en el servidor y en el navegador. */
-export function cityJsonLd(city: CitySEOData) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    name: `MonsterCo - Lavado de Tinacos y Cisternas en ${city.name}`,
-    description: city.seoDescription,
-    telephone: "+524425016667",
-    url: `${SITE_URL}/${city.slug}`,
-    image: `${SITE_URL}/opengraph.jpg`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: city.name,
-      addressRegion: city.state,
-      addressCountry: "MX",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: city.geoCoordinates.latitude,
-      longitude: city.geoCoordinates.longitude,
-    },
-    areaServed: city.zones,
-    priceRange: "$1,050 - $2,200 MXN",
-    serviceType: [
-      "Lavado de tinacos",
-      "Lavado de cisternas",
-      "Lavado de aljibes",
-      "Desinfección de depósitos de agua potable",
-    ],
-  };
-}
