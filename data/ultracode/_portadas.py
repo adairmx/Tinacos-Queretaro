@@ -43,6 +43,19 @@ BASE = {
     "lavar-el-tinaco-tu-mismo-o-contratar-un-servicio": ("lodo-en-el-fondo-del-tinaco-de-donde-proviene.webp", 0.7),
     "que-incluye-el-lavado-profesional-de-tinacos-y-cisternas": ("cada-cuanto-lavar-tinaco-cisterna.webp", 0.2),
     "se-puede-tomar-el-agua-del-tinaco": ("agua-amarilla-mal-olor-regadera.webp", 0.3),
+    # Tanda 4 (30 nov 2026)
+    "dengue-como-evitar-mosquitos-en-tinacos-y-cisternas": ("biopelicula-en-tinacos-que-es-y-como-removerla.webp", 0.55),
+    "agua-de-pipa-como-tratarla-al-llenar-la-cisterna": ("lodo-en-el-fondo-del-tinaco-de-donde-proviene.webp", 0.35),
+    "tinaco-y-cisterna-despues-de-una-inundacion": ("agua-turbia-despues-de-lluvia-en-el-tinaco.webp", 0.8),
+    "tinaco-negro-o-beige-cual-calienta-mas-el-agua": ("preparar-tinacos-para-temporada-de-estiaje.webp", 0.2),
+    "tinaco-de-acero-inoxidable-o-de-plastico": ("flotador-tinaco-descalibrado-ajuste.webp", 0.85),
+    "altura-del-tinaco-para-tener-buena-presion": ("reductores-de-caudal-en-regaderas-y-grifos.webp", 0.2),
+    "impermeabilizar-una-cisterna-por-dentro": ("eliminar-lama-verde-tinaco.webp", 0.5),
+    "constancia-de-lavado-de-tinacos-y-cisternas-para-negocios": ("cada-cuanto-lavar-tinaco-cisterna.webp", 0.8),
+    "que-bomba-necesito-para-subir-agua-al-tinaco": ("bomba-de-agua-zumba-no-sube-diagnostico.webp", 0.7),
+    "hidroneumatico-o-presurizador-cual-conviene": ("presion-del-presurizador-sube-y-baja-sin-parar.webp", 0.9),
+    "captacion-de-agua-de-lluvia-en-casa": ("grietas-en-cisterna-concreto-como-detectarlas.webp", 0.55),
+    "cuanto-tiempo-dura-el-agua-almacenada-en-tinaco-o-cisterna": ("filtro-de-sedimentos-para-tinaco-cartuchos.webp", 0.15),
 }
 
 W, H = 1200, 675
