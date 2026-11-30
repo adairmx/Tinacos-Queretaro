@@ -11,6 +11,19 @@ SALIDA = sys.argv[1]
 ORDEN = ["San Luis Potosí", "Querétaro", "CDMX", "Edomex", "Toluca", "Guadalajara", "Monterrey", "Puebla",
          "Cuernavaca", "León", "Aguascalientes", "Mérida", "Cancún"]
 
+# Ciudades nuevas (29 nov 2026, ver ../ciudades-nuevas.md). Su columna de ciudad en maps.tsv ya viene asignada por lada.
+# Tienen hoja propia las que llegaron a 10 proveedores; las demás van juntas en «Otras ciudades».
+NUEVAS_CON_HOJA = ["Morelia", "Hermosillo", "Culiacán", "Tijuana", "Saltillo", "Mexicali", "Veracruz", "Torreón",
+                   "Campeche", "Los Mochis", "Reynosa", "Durango", "Villahermosa", "Ensenada", "Celaya",
+                   "Ciudad Juárez", "Colima"]
+OTRAS = ["Mazatlán", "Puerto Vallarta", "Chihuahua", "Oaxaca", "Pachuca", "Ciudad Obregón", "Xalapa", "Irapuato",
+         "Orizaba", "Tuxtla Gutiérrez", "Tepic", "Tlaxcala", "Matamoros", "Acapulco", "Zacatecas", "Tampico",
+         "Playa del Carmen", "Los Cabos", "Poza Rica", "Ciudad Victoria", "San Juan del Río", "La Paz", "Tapachula",
+         "Uruapan", "Cuautla", "Tehuacán", "Coatzacoalcos", "Chetumal", "Nuevo Laredo"]
+NUEVAS = set(NUEVAS_CON_HOJA + OTRAS)
+ORDEN += NUEVAS_CON_HOJA
+PRIMERA_TANDA = 162  # renglones de maps.tsv del 16 nov 2026; los siguientes son del 29 nov
+
 LADAS = {"33": "Guadalajara", "81": "Monterrey", "220": "Puebla", "221": "Puebla", "222": "Puebla",
          "442": "Querétaro", "446": "Querétaro", "427": "Querétaro", "444": "San Luis Potosí",
          "477": "León", "479": "León", "449": "Aguascalientes", "722": "Toluca", "729": "Toluca",
@@ -49,14 +62,17 @@ for archivo in sorted(glob.glob(os.path.join(AQUI, "*.json"))):
         tipo = "Especialista" if r.get("tipo", "").lower().startswith("especialista") else "Secundario"
         registros.append({**r, "tipo": tipo, "origen": "Búsqueda web"})
 
-for linea in open(os.path.join(AQUI, "maps.tsv"), encoding="utf-8"):
+for numero, linea in enumerate(open(os.path.join(AQUI, "maps.tsv"), encoding="utf-8")):
     if not linea.strip():
         continue
     c, n, p, cal, info, pid = (linea.rstrip("\n").split("\t") + [""] * 6)[:6]
     d = digitos(p)
-    ciudad = ciudad_por_lada(d) or c
+    fecha = "16 nov 2026" if numero < PRIMERA_TANDA else "29 nov 2026"
+    ciudad = c if c in NUEVAS else ciudad_por_lada(d) or c
     nota = ""
-    if ciudad_por_lada(d) and ciudad_por_lada(d) != c:
+    if c in NUEVAS:
+        pass
+    elif ciudad_por_lada(d) and ciudad_por_lada(d) != c:
         nota = f"Salió buscando en {c}; por su lada es de {ciudad}."
     elif d and not ciudad_por_lada(d) and not d.startswith(("55", "56", "800")):
         nota = f"Lada {d[:3]} no es de {c}: confirmar dónde trabaja."
@@ -66,7 +82,7 @@ for linea in open(os.path.join(AQUI, "maps.tsv"), encoding="utf-8"):
         "servicios": info.split("·")[0].strip() if "·" in info else "", "telefono": p, "whatsapp": "",
         "facebook": "", "instagram": "", "web": "",
         "google_maps": f"https://www.google.com/maps/place/?q=place_id:{pid.strip()}" if pid.strip() else "",
-        "calificacion": cal.strip(), "fuente": "Google Maps (16 nov 2026)", "notas": nota, "origen": "Google Maps",
+        "calificacion": cal.strip(), "fuente": f"Google Maps ({fecha})", "notas": nota, "origen": "Google Maps",
     })
 
 # Junta duplicados por teléfono (o por nombre si no hay teléfono).
@@ -129,7 +145,7 @@ def prioridad(r):
 
 filas = []
 for r in unidos.values():
-    if r["ciudad"] not in ORDEN:
+    if r["ciudad"] not in ORDEN and r["ciudad"] not in OTRAS:
         r["notas"] = (f"Ciudad original: {r['ciudad']}. " + r["notas"]).strip()
         r["ciudad"] = "CDMX" if r["ciudad"].upper().startswith("CDMX") else r["ciudad"]
     tel = digitos(r["telefono"])
@@ -137,7 +153,8 @@ for r in unidos.values():
     filas.append({**r, "prioridad": prioridad(r), "telefono": formato(tel) if tel else r["telefono"],
                   "wa_link": f"https://wa.me/52{wa}" if len(wa) == 10 else ""})
 
-filas.sort(key=lambda r: (ORDEN.index(r["ciudad"]) if r["ciudad"] in ORDEN else 99, r["prioridad"],
+filas.sort(key=lambda r: (ORDEN.index(r["ciudad"]) if r["ciudad"] in ORDEN else 99,
+                          "" if r["ciudad"] in ORDEN else r["ciudad"], r["prioridad"],
                           -resenas(r["calificacion"]), r["nombre"].lower()))
 
 COLUMNAS = [("Prioridad", "prioridad", 9), ("Ciudad", "ciudad", 14), ("Nombre", "nombre", 42), ("Tipo", "tipo", 13),
@@ -158,7 +175,7 @@ wb = Workbook()
 guia = wb.active
 guia.title = "Cómo usar"
 texto = [
-    "Prospectos de proveedores por ciudad — investigación del 16 de noviembre de 2026",
+    "Prospectos de proveedores por ciudad — investigación del 16 y 29 de noviembre de 2026",
     "",
     "Qué hay aquí: negocios y técnicos que anuncian lavado de tinacos, cisternas o aljibes (Especialista), y plomeros, "
     "desazolves, fumigadoras o empresas de limpieza que podrían hacerlo (Secundario).",
@@ -222,8 +239,9 @@ def hoja(nombre, datos):
 
 
 hoja("Todas", filas)
-for k, ciudad in enumerate(ORDEN):
-    datos = [r for r in filas if r["ciudad"] == ciudad]
+HOJAS = ORDEN + ["Otras ciudades"]
+for k, ciudad in enumerate(HOJAS):
+    datos = [r for r in filas if r["ciudad"] == ciudad or (ciudad == "Otras ciudades" and r["ciudad"] in OTRAS)]
     hoja(ciudad, datos)
     fila = resumen_fila + 1 + k
     ref = f"'{ciudad}'"
@@ -232,7 +250,7 @@ for k, ciudad in enumerate(ORDEN):
     guia.cell(row=fila, column=3, value=f'=COUNTIF({ref}!D2:D1000,"Especialista")').font = ARIAL
     guia.cell(row=fila, column=4, value=f"=COUNTIF({ref}!A2:A1000,1)").font = ARIAL
     guia.cell(row=fila, column=5, value=f'=COUNTIF({ref}!Q2:Q1000,"Interesado")').font = ARIAL
-total = resumen_fila + 1 + len(ORDEN)
+total = resumen_fila + 1 + len(HOJAS)
 guia.cell(row=total, column=1, value="Total").font = Font(name="Arial", size=10, bold=True)
 for col in "BCDE":
     guia[f"{col}{total}"] = f"=SUM({col}{resumen_fila + 1}:{col}{total - 1})"
@@ -243,4 +261,4 @@ from collections import Counter
 print(len(filas), "filas")
 print(Counter(r["ciudad"] for r in filas))
 print(Counter(r["prioridad"] for r in filas))
-print("fuera de orden:", [r["ciudad"] for r in filas if r["ciudad"] not in ORDEN])
+print("fuera de orden:", [r["ciudad"] for r in filas if r["ciudad"] not in ORDEN and r["ciudad"] not in OTRAS])
