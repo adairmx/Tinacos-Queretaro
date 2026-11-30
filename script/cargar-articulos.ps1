@@ -4,12 +4,14 @@
 #
 # Uso:  powershell -NoProfile -ExecutionPolicy Bypass -File C:\proyectos\Lavadotinacos\script\cargar-articulos.ps1
 #       agrega -Probar para sólo revisar los archivos sin publicar nada.
-param([switch]$Probar)
+#       agrega -Solo slug1,slug2 para publicar sólo esos (así no se vuelven a mandar los ya publicados).
+param([switch]$Probar, [string[]]$Solo)
 
 $ErrorActionPreference = 'Stop'
 $Sitio = 'https://lavadotinacos.com'
 $Carpeta = Join-Path $PSScriptRoot '..\data\ultracode'
-$Fecha = '18 Nov 2026'
+# Fecha que se muestra en los artículos nuevos: el día en que se publican.
+$Fecha = (Get-Date).ToString('dd MMM yyyy', [Globalization.CultureInfo]::InvariantCulture)
 $Autor = 'Equipo Técnico'
 
 # Orden de publicación: el blog muestra primero lo más reciente, así que lo más urgente se publica al final.
@@ -53,6 +55,12 @@ foreach ($archivo in Get-ChildItem -Path $Carpeta -Filter '*.json' | Sort-Object
     if (-not (Test-Path $img)) { Write-Warning "Falta la portada $($a.image) (se verá la portada de respaldo)" }
   }
   $articulos += $a
+}
+if ($Solo) {
+  $faltan = @($Solo | Where-Object { $_ -notin $articulos.slug })
+  if ($faltan.Count) { throw "No hay archivo para: $($faltan -join ', ')" }
+  $articulos = @($articulos | Where-Object { $_.slug -in $Solo })
+  $Categorias = @{}
 }
 $articulos = $articulos | Sort-Object @{ Expression = { [array]::IndexOf($Prioridad, $_.slug) } }, slug
 Write-Host ("{0} artículos listos: {1} nuevos y {2} para actualizar." -f $articulos.Count,
