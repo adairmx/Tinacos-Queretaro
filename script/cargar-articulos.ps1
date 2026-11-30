@@ -57,6 +57,8 @@ foreach ($archivo in Get-ChildItem -Path $Carpeta -Filter '*.json' | Sort-Object
   $articulos += $a
 }
 if ($Solo) {
+  # Con -File la lista llega como un solo texto separado por comas.
+  $Solo = @($Solo | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
   $faltan = @($Solo | Where-Object { $_ -notin $articulos.slug })
   if ($faltan.Count) { throw "No hay archivo para: $($faltan -join ', ')" }
   $articulos = @($articulos | Where-Object { $_.slug -in $Solo })
