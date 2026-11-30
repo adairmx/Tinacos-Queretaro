@@ -107,6 +107,14 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/llms.txt",
+      "destination": "/api/llms"
+    },
+    {
+      "source": "/llms-full.txt",
+      "destination": "/api/llms?full=1"
+    },
+    {
       "source": "/api/admin/settings",
       "destination": "/api/settings"
     },
@@ -128,11 +136,11 @@
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/api/page?page=blog"
     },
     {
       "source": "/terminos",
-      "destination": "/index.html"
+      "destination": "/api/page?page=terminos"
     },
     {
       "source": "/admin/:path*",

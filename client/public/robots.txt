@@ -1,8 +1,29 @@
-# https://www.robotstxt.org/robotstxt.html
+# lavadotinacos.com: buscadores y asistentes de IA pueden leer todo el sitio menos el panel.
+# Los grupos con nombre no heredan las reglas de "*", por eso cada uno repite el Disallow.
+
 User-agent: *
 Allow: /
-Sitemap: https://lavadotinacos.com/sitemap.xml
-
-# Disallow admin pages
-User-agent: *
 Disallow: /admin/
+
+# Buscadores
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+
+# Asistentes y buscadores con IA
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://lavadotinacos.com/sitemap.xml
