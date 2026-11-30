@@ -30,6 +30,19 @@ BASE = {
     "flotador-electrico-para-cisterna-como-funciona": ("grietas-en-cisterna-concreto-como-detectarlas.webp", 0.3),
     "que-tamano-de-tinaco-necesito": ("cada-cuanto-lavar-tinaco-cisterna.webp", 0.5),
     "cisterna-de-5000-litros-medidas-precio-y-duracion": ("grietas-en-cisterna-concreto-como-detectarlas.webp", 0.8),
+    # Tanda 3 (29 nov 2026)
+    "agua-sale-blanca-de-la-llave": ("sarro-en-tinaco-y-calentador.webp", 0.7),
+    "cisterna-huele-mal-causas-y-que-hacer": ("agua-turbia-despues-de-lluvia-en-el-tinaco.webp", 0.2),
+    "como-elegir-empresa-de-lavado-de-tinacos-y-cisternas": ("pichancha-de-cisterna-atascada-sintomas-cambio.webp", 0.8),
+    "como-lavar-un-tinaco-paso-a-paso": ("errores-al-lavar-el-tinaco-por-cuenta-propia.webp", 0.2),
+    "como-lavar-una-cisterna-paso-a-paso": ("grietas-en-cisterna-concreto-como-detectarlas.webp", 0.1),
+    "cuanto-cloro-echarle-a-la-cisterna-o-al-tinaco": ("filtro-de-sedimentos-para-tinaco-cartuchos.webp", 0.8),
+    "cuanto-dura-un-tinaco-y-cuando-cambiarlo": ("preparar-tinacos-para-temporada-de-estiaje.webp", 0.8),
+    "gusanos-o-larvas-en-el-tinaco-que-hacer": ("biopelicula-en-tinacos-que-es-y-como-removerla.webp", 0.1),
+    "lavado-de-cisternas-en-condominios-y-edificios": ("presion-del-presurizador-sube-y-baja-sin-parar.webp", 0.2),
+    "lavar-el-tinaco-tu-mismo-o-contratar-un-servicio": ("lodo-en-el-fondo-del-tinaco-de-donde-proviene.webp", 0.7),
+    "que-incluye-el-lavado-profesional-de-tinacos-y-cisternas": ("cada-cuanto-lavar-tinaco-cisterna.webp", 0.2),
+    "se-puede-tomar-el-agua-del-tinaco": ("agua-amarilla-mal-olor-regadera.webp", 0.3),
 }
 
 W, H = 1200, 675
