@@ -15,7 +15,11 @@ declare global {
   }
 }
 
+/** Los anuncios sólo van en el dominio real; las vistas previas de Vercel salían en AdSense como otro sitio. */
+const DOMINIOS_CON_ANUNCIOS = ["lavadotinacos.com", "www.lavadotinacos.com"];
+
 function ensureAdSenseScript() {
+  if (!DOMINIOS_CON_ANUNCIOS.includes(window.location.hostname)) return;
   if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
 
   const script = document.createElement("script");
