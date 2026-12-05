@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -15,12 +15,47 @@ import { AvisoEnArticulo, TarjetaServicio } from "@/components/blog/ServiceCta";
 import AdSenseBanner, { AD_SLOTS } from "@/components/blog/AdSenseBanner";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
+import type { Element, ElementContent } from "hast";
 import remarkGfm from "remark-gfm";
 import { useSeo } from "@/hooks/use-seo";
 import { articuloLd } from "@shared/seo";
 import { onCoverError } from "@/lib/coverImage";
 import { splitArticle } from "@/lib/splitArticle";
 import type { BlogPost as BlogPostType } from "@shared/schema";
+
+/** El texto de un nodo del árbol que entrega react-markdown. */
+function textoDe(nodo: ElementContent): string {
+  if (nodo.type === "text") return nodo.value;
+  return nodo.type === "element" ? nodo.children.map(textoDe).join("") : "";
+}
+
+/**
+ * Ancho cómodo de una tabla, en px: el que deja cada celda en unos tres renglones como máximo (letra de
+ * 15 px ≈ 7.5 px por carácter, más 32 px de relleno). Una tabla de celdas cortas da menos que el ancho
+ * del celular y se queda como está; una de frases largas da más y entonces se desliza de lado.
+ */
+function anchoComodo(tabla: Element | undefined): number {
+  const columnas: number[] = [];
+  const recorrer = (nodo: Element) => {
+    for (const hijo of nodo.children) {
+      if (hijo.type !== "element") continue;
+      if (hijo.tagName !== "tr") {
+        recorrer(hijo);
+        continue;
+      }
+      hijo.children
+        .filter((celda): celda is Element => celda.type === "element")
+        .forEach((celda, i) => {
+          const texto = textoDe(celda).trim();
+          const palabraMasLarga = Math.max(0, ...texto.split(/\s+/).map((palabra) => palabra.length));
+          const caracteres = Math.max(10, palabraMasLarga, Math.min(28, Math.ceil(texto.length / 3)));
+          columnas[i] = Math.max(columnas[i] ?? 0, caracteres);
+        });
+    }
+  };
+  if (tabla) recorrer(tabla);
+  return columnas.reduce((suma, caracteres) => suma + Math.round(caracteres * 7.5) + 32, 0);
+}
 
 const markdownComponents: Components = {
   // El título ya va en el encabezado: un # dentro del texto se pinta como subtítulo.
@@ -79,10 +114,21 @@ const markdownComponents: Components = {
     </blockquote>
   ),
   hr: () => <hr className="my-10 border-slate-200" />,
-  // Tablas (precios, comparativas): en celular se desplazan de lado en vez de desbordar la página.
+  // Tablas (precios, comparativas): en celular no se aprietan al ancho de la pantalla; guardan su ancho
+  // cómodo y, si no caben, se deslizan de lado dentro de su marco (con una sombra en la orilla donde hay
+  // más: `tabla-deslizable`, en index.css). La página no se mueve de lado.
   table: ({ node, children, ...props }) => (
-    <div className="my-8 overflow-x-auto rounded-2xl border border-slate-200">
-      <table {...props} className="w-full border-collapse text-left text-[15px] leading-6 text-slate-700">
+    <div
+      role="region"
+      aria-label="Tabla: desliza de lado para verla completa"
+      tabIndex={0}
+      className="tabla-deslizable my-8 overflow-x-auto overscroll-x-contain rounded-2xl border border-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      <table
+        {...props}
+        style={{ "--ancho-comodo": `${anchoComodo(node)}px` } as CSSProperties}
+        className="w-full border-collapse text-left text-[15px] leading-6 text-slate-700 max-sm:min-w-[var(--ancho-comodo)]"
+      >
         {children}
       </table>
     </div>
@@ -211,7 +257,7 @@ export default function BlogPost() {
             <Skeleton className="mb-4 h-4 w-40" />
             <Skeleton className="mb-4 h-12 w-3/4" />
             <Skeleton className="mb-10 h-5 w-1/2" />
-            <Skeleton className="mb-8 aspect-video w-full max-w-3xl rounded-2xl" />
+            <Skeleton className="mb-8 aspect-[3/1] w-full max-w-3xl rounded-2xl sm:aspect-video" />
             <div className="max-w-3xl space-y-4">
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-5/6" />
@@ -230,7 +276,7 @@ export default function BlogPost() {
     <div className="flex min-h-screen flex-col bg-background font-sans">
       <ReadingProgress />
       <Navbar />
-      <CitySuggestion />
+      <CitySuggestion reservarEspacio />
 
       <main className="flex-1">
         {/* Encabezado */}
@@ -280,7 +326,10 @@ export default function BlogPost() {
         <div className="container mx-auto max-w-6xl px-4 py-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           {/* ~70 caracteres por línea: lo más cómodo para leer de corrido. */}
           <article className="mx-auto min-w-0 max-w-[44rem] lg:mx-0">
-            <div className="mb-10 aspect-video w-full overflow-hidden rounded-2xl bg-slate-100 shadow-lg">
+            {/* La portada suele traer el título escrito, que ya está arriba: en celular se recorta a una
+                franja (queda el título, sin la etiqueta ni la firma) para no gastar media pantalla. El marco
+                con su proporción aparta el espacio antes de que cargue la imagen. */}
+            <div className="mb-10 aspect-[3/1] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-lg sm:aspect-video">
               <img
                 src={post.image}
                 alt={post.title}

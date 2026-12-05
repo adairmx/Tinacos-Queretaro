@@ -122,7 +122,37 @@
   }
 }
 
-/* AdSense: si Google no llena el espacio, no dejamos un hueco con la etiqueta «Publicidad». */
-.adsense-container:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+/* blog */
+
+/* AdSense: se aparta el alto que Google le da al anuncio, para que el texto no brinque cuando llega.
+   Medido en el sitio (5 dic 2026): en celular lo vuelve un cuadro del ancho de la pantalla (360 × 360,
+   375 × 375) y en pantallas anchas lo deja de 280 px de alto. */
+.anuncio-espacio {
+  min-height: 280px;
+}
+@media (max-width: 487px) {
+  .anuncio-espacio {
+    min-height: 100vw;
+  }
+}
+
+/* Si Google no llena el espacio no dejamos la etiqueta «Publicidad» sobre un hueco, pero tampoco se quita
+   a la vista del lector (eso hacía brincar el texto): `AdSenseBanner` lo marca «vacio» (se colapsa) sólo
+   si está debajo de la pantalla, y «espera» (invisible, con su espacio) si ya está a la vista o arriba. */
+.adsense-container[data-anuncio="espera"] {
+  visibility: hidden;
+}
+.adsense-container[data-anuncio="vacio"] {
   display: none;
+}
+
+/* Tablas del artículo que se deslizan de lado: una sombra en la orilla avisa que hay más columnas hacia
+   ese lado (en celular la barra de desplazamiento no se ve). Las dos primeras capas viajan con el
+   contenido y tapan la sombra al llegar al tope; las otras dos son la sombra, fija en cada orilla. */
+.tabla-deslizable {
+  background:
+    linear-gradient(to right, hsl(var(--background)) 40%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, hsl(var(--background)) 40%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(15 23 42 / 0.22), transparent) left center / 0.875rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(15 23 42 / 0.22), transparent) right center / 0.875rem 100% no-repeat scroll;
 }
