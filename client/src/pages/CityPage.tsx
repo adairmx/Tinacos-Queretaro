@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import HeroImage from "@/components/sections/HeroImage";
 import CotizadorRapido from "@/components/sections/CotizadorRapido";
+import Process from "@/components/sections/Process";
 
 export default function CityPage() {
   const { citySlug } = useParams<{ citySlug: string }>();
@@ -266,6 +267,9 @@ export default function CityPage() {
             </p>
           </div>
         </section>
+
+        {/* CÓMO TRABAJAMOS: responde "¿qué me hacen por ese precio?" justo después de las tarifas. */}
+        <Process className="border-t border-border/50" />
 
         {/* PROBLEMA LOCAL DE AGUA (SEO EEAT) */}
         <section className="py-16 bg-muted/30 border-y border-border/50">
