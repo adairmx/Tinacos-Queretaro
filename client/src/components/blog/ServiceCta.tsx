@@ -44,13 +44,17 @@ function Estrellas({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * Verde profundo y no el verde claro de WhatsApp (#25D366): con letra blanca aquél da 1.98:1 y no se lee.
+ * Éste da 5.23:1 (WCAG AA pide 4.5:1) y al pasar el cursor 6.15:1. Alto mínimo de 44 px para el dedo.
+ */
 function BotonWhatsApp({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 font-bold text-white shadow-md transition hover:bg-[#1ebe5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0E7A6C] px-5 font-bold text-white shadow-md transition hover:bg-[#0B6E60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7A6C] focus-visible:ring-offset-2 ${className}`}
     >
       <MessageCircle className="h-5 w-5 fill-current" />
       {children}
@@ -70,7 +74,7 @@ export function TarjetaServicio({ titulo, compacta = false }: { titulo?: string;
           Lavado de tinaco desde {pesos(PAQUETES[0].precio)}
         </p>
         <Estrellas className="mt-2 text-[11px] text-slate-500" />
-        <BotonWhatsApp href={enlaceWhatsApp(mensaje(titulo))} className="mt-4 h-10 w-full text-sm">
+        <BotonWhatsApp href={enlaceWhatsApp(mensaje(titulo))} className="mt-4 h-11 w-full text-sm">
           Cotizar por WhatsApp
         </BotonWhatsApp>
       </div>
@@ -100,7 +104,7 @@ export function TarjetaServicio({ titulo, compacta = false }: { titulo?: string;
         </BotonWhatsApp>
         <a
           href={`tel:${TELEFONO}`}
-          className="flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold text-sky-700 hover:bg-sky-50 hover:underline"
         >
           <PhoneCall className="h-4 w-4" /> 442 501 6667
         </a>
