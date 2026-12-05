@@ -1,4 +1,5 @@
 import { Star, Quote } from "lucide-react";
+import GoogleG from "@/components/ui/google-g";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -47,14 +48,7 @@ export default function Reviews() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/768px-Google_%22G%22_logo.svg.png" 
-              alt="Google Logo"
-              className="w-8 h-8"
-              width="32"
-              height="32"
-              loading="lazy"
-            />
+            <GoogleG className="w-8 h-8" />
             <span className="text-2xl font-bold text-slate-700">Reseñas</span>
           </div>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
@@ -95,14 +89,7 @@ export default function Reviews() {
                           <p className="text-xs text-muted-foreground">{review.date}</p>
                         </div>
                       </div>
-                      <img 
-                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/768px-Google_%22G%22_logo.svg.png" 
-                        alt="Google Logo"
-                        className="w-5 h-5 opacity-50"
-                        width="20"
-                        height="20"
-                        loading="lazy"
-                      />
+                      <GoogleG className="w-5 h-5 opacity-50" />
                     </div>
                     
                     <div className="flex mb-3">
@@ -120,8 +107,8 @@ export default function Reviews() {
             ))}
           </CarouselContent>
           <div className="hidden md:block">
-            <CarouselPrevious className="-left-12 border-primary text-primary hover:bg-primary hover:text-white" />
-            <CarouselNext className="-right-12 border-primary text-primary hover:bg-primary hover:text-white" />
+            <CarouselPrevious className="-left-14 h-11 w-11 border-primary text-primary hover:bg-primary hover:text-white" />
+            <CarouselNext className="-right-14 h-11 w-11 border-primary text-primary hover:bg-primary hover:text-white" />
           </div>
         </Carousel>
 

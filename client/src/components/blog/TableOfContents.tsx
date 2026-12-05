@@ -58,7 +58,7 @@ function Lista({ headings, activeId, onPick }: { headings: Heading[]; activeId: 
           key={h.id}
           href={`#${h.id}`}
           onClick={onPick}
-          className={`block border-l-2 py-1 pl-3 text-sm leading-snug transition-colors ${h.level === 3 ? "ml-3 text-[13px]" : ""} ${
+          className={`flex min-h-11 items-center border-l-2 py-1 pl-3 text-sm leading-snug lg:block lg:min-h-0 transition-colors ${h.level === 3 ? "ml-3 text-[13px]" : ""} ${
             activeId === h.id
               ? "border-primary font-semibold text-primary"
               : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-900"

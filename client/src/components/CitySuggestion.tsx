@@ -75,9 +75,9 @@ export default function CitySuggestion({
   };
 
   return (
-    <div className="bg-accent text-white" data-testid="city-suggestion">
+    <div className="bg-accent text-slate-950" data-testid="city-suggestion">
       <div className={`container mx-auto flex items-center justify-center gap-1 px-4 py-2 text-sm ${ALTO}`}>
-        <Link to={suggestion.href} className="flex min-w-0 items-center gap-1.5 font-semibold leading-5 hover:underline">
+        <Link to={suggestion.href} className="flex min-h-11 min-w-0 items-center gap-1.5 font-semibold leading-5 hover:underline">
           <MapPin className="h-4 w-4 flex-shrink-0" />
           {/* En celular no cabe en un renglón: parte en dos parejos en vez de cortarse con «…». */}
           <span className="text-balance">Lavado de tinacos y cisternas en {suggestion.name}</span>

@@ -15,7 +15,7 @@ export default function MobileActionFooter({
   );
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border p-2.5 px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden flex items-center gap-3">
+    <div data-boton="barra_abajo" className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border p-2.5 px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden flex items-center gap-3">
       <Button
         variant="outline"
         size="lg"
@@ -30,7 +30,7 @@ export default function MobileActionFooter({
 
       <Button
         size="lg"
-        className="flex-1 font-bold bg-[#25D366] hover:bg-[#128C7E] text-white flex items-center justify-center gap-2 h-12 rounded-xl shadow-md text-base"
+        className="flex-1 font-bold bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink flex items-center justify-center gap-2 h-12 rounded-xl shadow-md text-base"
         asChild
       >
         <a

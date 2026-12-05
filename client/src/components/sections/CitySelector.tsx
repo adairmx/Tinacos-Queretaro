@@ -29,11 +29,11 @@ export default function CitySelector({ className = "" }: CitySelectorProps) {
   };
 
   return (
-    <div className={`relative inline-flex items-center ${className}`}>
-      <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-primary/5 hover:bg-primary/10 border border-primary/20 text-xs font-bold text-foreground transition-all cursor-pointer">
+    <div className={`relative inline-flex min-h-11 min-w-0 items-center ${className}`}>
+      <div className="flex min-w-0 max-w-full items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-primary/5 hover:bg-primary/10 border border-primary/20 text-xs font-bold text-foreground transition-all cursor-pointer">
         <MapPin className="h-3.5 w-3.5 text-accent flex-shrink-0" />
-        <span className="truncate max-w-[140px] sm:max-w-none">{currentCityLabel}</span>
-        <ChevronDown className="h-3 w-3 text-muted-foreground ml-0.5" />
+        <span className="truncate min-w-0">{currentCityLabel}</span>
+        <ChevronDown className="h-3 w-3 flex-shrink-0 text-muted-foreground sm:ml-0.5" />
       </div>
 
       {/* Select nativo invisible superpuesto para máxima compatibilidad móvil y táctil */}

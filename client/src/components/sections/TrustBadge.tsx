@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import GoogleG from "@/components/ui/google-g";
 
 export default function TrustBadge() {
   return (
@@ -18,14 +19,7 @@ export default function TrustBadge() {
           <span className="font-heading font-bold text-lg text-primary">
             ¡Somos los mejores en Google!
           </span>
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/768px-Google_%22G%22_logo.svg.png" 
-            alt="Google Logo"
-            className="w-6 h-6"
-            width="24"
-            height="24"
-            loading="lazy"
-          />
+          <GoogleG className="w-6 h-6" />
         </div>
         <span className="text-sm text-muted-foreground group-hover:text-primary underline decoration-dotted">
           Ver opiniones de clientes satisfechos

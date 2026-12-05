@@ -22,8 +22,9 @@ import {
   HelpCircle,
   ThumbsUp
 } from "lucide-react";
-import heroBg from "@assets/generated_images/clean_blue_water_surface_background.webp";
-import heroBgFallback from "@assets/generated_images/clean_blue_water_surface_background.png";
+import HeroImage from "@/components/sections/HeroImage";
+import CotizadorRapido from "@/components/sections/CotizadorRapido";
+import Process from "@/components/sections/Process";
 
 export default function CityPage() {
   const { citySlug } = useParams<{ citySlug: string }>();
@@ -70,54 +71,37 @@ export default function CityPage() {
 
       <main>
         {/* HERO LOCAL */}
-        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+        {/* En celular va compacto: título, calificación, precios y WhatsApp caben sin bajar (360 × 740). */}
+        <section data-boton="encabezado" className="relative md:min-h-[85vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <picture>
-              <source srcSet={heroBg} type="image/webp" />
-              <img
-                src={heroBgFallback}
-                alt={`Lavado de tinacos y cisternas en ${city.name}`}
-                className="w-full h-full object-cover"
-                width="1920"
-                height="1080"
-                fetchPriority="high"
-              />
-            </picture>
+            <HeroImage alt={`Lavado de tinacos y cisternas en ${city.name}`} />
             <div className="absolute inset-0 bg-primary/50 mix-blend-multiply" />
             <div className="absolute inset-0 bg-black/25" />
           </div>
 
-          <div className="container relative z-10 px-4 mx-auto text-center text-white py-16">
-            <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-accent text-white text-xs md:text-sm font-bold mb-6 shadow-md animate-in fade-in">
+          <div className="container relative z-10 px-4 mx-auto text-center text-white pt-5 pb-8 md:py-16">
+            <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-accent text-white text-xs md:text-sm font-bold mb-3 md:mb-6 shadow-md">
               <Sparkles className="h-4 w-4" />
               <span>{city.heroBadge}</span>
             </div>
 
-            <h1 className="font-heading font-extrabold text-4xl md:text-6xl lg:text-7xl leading-tight mb-6 drop-shadow-lg">
+            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-tight mb-2 md:mb-5 drop-shadow-lg">
               {city.heroHeading} <br />
               <span className="text-secondary">{city.heroHighlight}</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-white/95 max-w-3xl mx-auto mb-8 drop-shadow-md leading-relaxed">
+            {/* La calificación sube junto al título; antes iba hasta abajo de los botones. */}
+            <p className="mb-3 md:mb-5 flex items-center justify-center gap-1.5 text-sm md:text-base font-semibold text-white drop-shadow-md">
+              <Star className="h-4 w-4 text-amber-400 fill-amber-400" aria-hidden="true" /> 4.9/5 Calificación
+            </p>
+
+            <p className="text-[0.95rem] md:text-xl text-white/95 max-w-3xl mx-auto mb-4 md:mb-8 drop-shadow-md leading-snug md:leading-relaxed">
               {city.heroSubtitle}
             </p>
 
-            {/* Botones de acción principales */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
-              <Button
-                size="lg"
-                className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-lg px-8 h-14 w-full shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 rounded-2xl"
-                asChild
-              >
-                <a
-                  href={`https://wa.me/5214425016667?text=${defaultMsg}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MessageCircle className="h-6 w-6 fill-current" />
-                  Cotizar por WhatsApp
-                </a>
-              </Button>
+            {/* Cotizador de dos toques: se elige el servicio (con su precio a la vista) y se abre WhatsApp con el mensaje armado. */}
+            <div className="flex flex-col gap-3 max-w-md mx-auto">
+              <CotizadorRapido ciudad={city.name} />
 
               <Button
                 size="lg"
@@ -133,12 +117,9 @@ export default function CityPage() {
             </div>
 
             {/* Badges de confianza */}
-            <div className="mt-8 flex flex-wrap justify-center gap-6 text-xs md:text-sm font-semibold text-white/90">
+            <div className="mt-4 md:mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm font-semibold text-white/90">
               <span className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-green-400" /> Cero anticipos
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Star className="h-4 w-4 text-amber-400 fill-amber-400" /> 4.9/5 Calificación
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-cyan-400" /> Garantía de agua pura
@@ -148,7 +129,7 @@ export default function CityPage() {
         </section>
 
         {/* PRECIOS TRANSPARENTES LOCALES */}
-        <section className="py-16 bg-background">
+        <section id="precios" data-boton="tarjeta_precio" className="py-16 bg-background scroll-mt-16">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center mb-12">
               <span className="text-accent text-xs font-bold uppercase tracking-widest">
@@ -190,7 +171,7 @@ export default function CityPage() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-12 rounded-xl" asChild>
+                <Button className="w-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base h-12 rounded-xl" asChild>
                   <a
                     href={`https://wa.me/5214425016667?text=${encodeURIComponent(`Hola, me interesa agendar el lavado de Tinaco ($1,050) en ${city.name}`)}`}
                     target="_blank"
@@ -232,7 +213,7 @@ export default function CityPage() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-accent hover:bg-accent/90 text-white font-bold h-12 rounded-xl shadow-md" asChild>
+                <Button className="w-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base h-12 rounded-xl shadow-md" asChild>
                   <a
                     href={`https://wa.me/5214425016667?text=${encodeURIComponent(`Hola, me interesa el Paquete Dúo de Tinaco y Cisterna ($2,200) en ${city.name}`)}`}
                     target="_blank"
@@ -266,7 +247,7 @@ export default function CityPage() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-12 rounded-xl" asChild>
+                <Button className="w-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base h-12 rounded-xl" asChild>
                   <a
                     href={`https://wa.me/5214425016667?text=${encodeURIComponent(`Hola, me interesa agendar el lavado de Cisterna ($1,350) en ${city.name}`)}`}
                     target="_blank"
@@ -286,6 +267,9 @@ export default function CityPage() {
             </p>
           </div>
         </section>
+
+        {/* CÓMO TRABAJAMOS: responde "¿qué me hacen por ese precio?" justo después de las tarifas. */}
+        <Process className="border-t border-border/50" />
 
         {/* PROBLEMA LOCAL DE AGUA (SEO EEAT) */}
         <section className="py-16 bg-muted/30 border-y border-border/50">
@@ -374,7 +358,7 @@ export default function CityPage() {
         </section>
 
         {/* BANNER FINAL DE CONVERSIÓN */}
-        <section className="py-16 bg-gradient-to-r from-primary to-slate-900 text-white text-center">
+        <section data-boton="cierre" className="py-16 bg-gradient-to-r from-primary to-slate-900 text-white text-center">
           <div className="container mx-auto px-4 max-w-3xl">
             <h2 className="font-heading text-3xl md:text-4xl font-extrabold mb-4">
               ¿Listo para tener agua limpia y segura en {city.name}?
@@ -384,7 +368,7 @@ export default function CityPage() {
             </p>
             <Button
               size="lg"
-              className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-lg px-8 h-14 shadow-2xl rounded-2xl"
+              className="bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base sm:text-lg px-5 sm:px-8 h-auto min-h-14 py-3 max-w-full whitespace-normal text-center leading-snug shadow-2xl rounded-2xl"
               asChild
             >
               <a
@@ -392,7 +376,7 @@ export default function CityPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle className="h-6 w-6 mr-2 fill-current" />
+                <MessageCircle className="h-6 w-6 mr-2 flex-shrink-0 fill-current" />
                 Agendar Mi Servicio en {city.name}
               </a>
             </Button>
@@ -401,7 +385,7 @@ export default function CityPage() {
       </main>
 
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton soloEscritorio />
       {/* Botones móviles responsivos adaptados a la ciudad */}
       <MobileActionFooter whatsappNumber="5214425016667" />
     </div>

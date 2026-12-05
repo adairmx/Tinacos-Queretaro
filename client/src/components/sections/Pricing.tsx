@@ -46,7 +46,7 @@ export default function Pricing() {
   ];
 
   return (
-    <section id="pricing" className="py-20 bg-background">
+    <section id="pricing" data-boton="tarjeta_precio" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
@@ -87,11 +87,7 @@ export default function Pricing() {
               </ul>
               
               <Button 
-                className={`w-full font-bold ${
-                  plan.highlight 
-                    ? "bg-accent hover:bg-accent/90 text-white" 
-                    : "bg-primary hover:bg-primary/90 text-white"
-                }`}
+                className="w-full min-h-11 text-base font-bold bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink"
                 asChild
               >
                 <a 
@@ -111,7 +107,7 @@ export default function Pricing() {
           <p className="mt-1">Para capacidades industriales, aljibes mayores a 10,000L o edificios comerciales, cotizamos de inmediato a tu medida.</p>
           <p className="mt-3 text-xs">
             {notaDePrecio("queretaro")}{" "}
-            <a href={TERMINOS_PATH} className="underline hover:text-foreground">
+            <a href={TERMINOS_PATH} className="inline-block py-3.5 underline hover:text-foreground">
               Términos y condiciones
             </a>
           </p>

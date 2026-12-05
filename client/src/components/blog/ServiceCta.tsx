@@ -54,7 +54,7 @@ function BotonWhatsApp({ href, children, className = "" }: { href: string; child
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#0E7A6C] px-5 font-bold text-white shadow-md transition hover:bg-[#0B6E60] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7A6C] focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 font-bold text-whatsapp-ink shadow-md transition hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${className}`}
     >
       <MessageCircle className="h-5 w-5 fill-current" />
       {children}

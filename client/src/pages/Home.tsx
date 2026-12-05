@@ -27,14 +27,15 @@ export default function Home() {
       <main>
         <HeroClassic />
         <Reviews />
+        {/* Precios va justo después de las reseñas: quien ya confía quiere saber cuánto cuesta. Sólo cambió el orden. */}
+        <Pricing />
         <Services />
         <ServiceZones />
-        <Pricing />
         <FAQ />
         <Contact />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton soloEscritorio />
       <MobileActionFooter />
     </div>
   );

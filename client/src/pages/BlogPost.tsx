@@ -282,8 +282,8 @@ export default function BlogPost() {
         {/* Encabezado */}
         <header className="border-b border-slate-100 bg-gradient-to-b from-sky-50/80 to-background">
           <div className="container mx-auto max-w-6xl px-4 pb-8 pt-8 md:pb-10 md:pt-12">
-            <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-sm text-slate-500" aria-label="Ruta">
-              <Link to="/blog" className="font-medium hover:text-primary">
+            <nav className="mb-2 flex flex-wrap items-center gap-1.5 text-sm text-slate-500" aria-label="Ruta">
+              <Link to="/blog" className="inline-flex min-h-11 items-center font-medium hover:text-primary">
                 Blog
               </Link>
               {post.category && (
@@ -314,7 +314,7 @@ export default function BlogPost() {
                     <Clock className="h-4 w-4" /> {post.readingTime} min de lectura
                   </span>
                 )}
-                <button type="button" onClick={handleShare} className="flex items-center gap-1.5 font-medium hover:text-primary">
+                <button type="button" onClick={handleShare} className="flex min-h-11 items-center gap-1.5 font-medium hover:text-primary">
                   <Share2 className="h-4 w-4" /> Compartir
                 </button>
               </div>

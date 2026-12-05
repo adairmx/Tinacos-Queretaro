@@ -53,7 +53,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-primary/5">
+    <section id="contact" data-boton="seccion_contacto" className="py-20 bg-primary/5">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
           <div>
@@ -70,9 +70,9 @@ export default function Contact() {
                 <div className="bg-white p-3 rounded-lg shadow-sm text-accent">
                   <Phone className="h-6 w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-bold text-foreground">Teléfono / WhatsApp</h3>
-                  <a href="tel:+5214425016667" className="text-muted-foreground hover:text-primary transition-colors">
+                  <a href="tel:+5214425016667" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-primary transition-colors">
                     442 501 6667
                   </a>
                 </div>
@@ -82,9 +82,9 @@ export default function Contact() {
                 <div className="bg-white p-3 rounded-lg shadow-sm text-accent">
                   <Mail className="h-6 w-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-bold text-foreground">Correo Electrónico</h3>
-                  <a href="mailto:lavadodetinacosqueretaro@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+                  <a href="mailto:lavadodetinacosqueretaro@gmail.com" className="inline-flex min-h-11 max-w-full items-center break-all text-[0.9rem] sm:text-base text-muted-foreground hover:text-primary transition-colors">
                     lavadodetinacosqueretaro@gmail.com
                   </a>
                 </div>
@@ -124,6 +124,7 @@ export default function Contact() {
                   <Input
                     id="name"
                     placeholder="Tu nombre"
+                    className="h-11"
                     autoComplete="name"
                     required
                     value={form.name}
@@ -136,6 +137,7 @@ export default function Contact() {
                     id="phone"
                     type="tel"
                     placeholder="442..."
+                    className="h-11"
                     autoComplete="tel"
                     required
                     value={form.phone}
@@ -150,7 +152,7 @@ export default function Contact() {
                   id="service"
                   value={form.service}
                   onChange={(e) => updateField("service", e.target.value)}
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="tinaco">Lavado de Tinaco</option>
                   <option value="cisterna">Lavado de Cisterna</option>
@@ -160,11 +162,13 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
+                {/* Opcional: no lleva `required` y el servidor acepta el lead sin notas. Va más baja para que el formulario se vea corto. */}
                 <label htmlFor="message" className="text-sm font-medium">Mensaje</label>
                 <Textarea
                   id="message"
+                  aria-required="false"
                   placeholder="¿De qué tamaño es tu tinaco/cisterna? ¿En qué zona te ubicas?"
-                  rows={4}
+                  rows={2}
                   value={form.message}
                   onChange={(e) => updateField("message", e.target.value)}
                 />
@@ -179,7 +183,7 @@ export default function Contact() {
               </Button>
               <p className="text-xs text-center text-muted-foreground">
                 Al enviar aceptas los{" "}
-                <a href="/terminos" className="underline">términos y el aviso de privacidad</a>.
+                <a href="/terminos" className="inline-block py-3.5 underline">términos y el aviso de privacidad</a>.
               </p>
             </form>
           </div>

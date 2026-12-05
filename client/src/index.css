@@ -20,6 +20,10 @@
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-accent: hsl(var(--accent));
   --color-accent-foreground: hsl(var(--accent-foreground));
+  /* Botones de WhatsApp: verde de la marca con letra oscura (contraste 7.3:1; con letra blanca daba 1.98:1). */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1FBD5A;
+  --color-whatsapp-ink: #06301A;
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-border: hsl(var(--border));
