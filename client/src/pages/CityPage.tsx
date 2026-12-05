@@ -1,7 +1,7 @@
 import { useParams, useLocation, Link } from "react-router-dom";
 import { useSeo } from "@/hooks/use-seo";
 import { citiesData } from "@shared/cities";
-import { ciudadLd, nombreCiudad, respuestaDirecta } from "@shared/seo";
+import { ciudadLd, nombreCiudad, PRECIOS, respuestaDirecta, type Precio } from "@shared/seo";
 import { notaDePrecio, TERMINOS_PATH } from "@shared/terminos";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -24,6 +24,19 @@ import {
 } from "lucide-react";
 import heroBg from "@assets/generated_images/clean_blue_water_surface_background.webp";
 import heroBgFallback from "@assets/generated_images/clean_blue_water_surface_background.png";
+
+/** Los tres precios del encabezado, en el orden de las tarjetas. El monto sale de la lista única del sitio. */
+const ETIQUETAS_CORTAS: Record<Precio["id"], string> = {
+  tinaco: "Tinaco",
+  duo: "Tinaco + cisterna",
+  cisterna: "Cisterna",
+};
+const PRECIOS_PORTADILLA = (["tinaco", "duo", "cisterna"] as const).map((id) => ({
+  id,
+  etiqueta: ETIQUETAS_CORTAS[id],
+  precio: PRECIOS.find((p) => p.id === id)!.precio,
+  destacado: id === "duo",
+}));
 
 export default function CityPage() {
   const { citySlug } = useParams<{ citySlug: string }>();
@@ -70,7 +83,8 @@ export default function CityPage() {
 
       <main>
         {/* HERO LOCAL */}
-        <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+        {/* En celular va compacto: título, calificación, precios y WhatsApp caben sin bajar (360 × 740). */}
+        <section className="relative md:min-h-[85vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <picture>
               <source srcSet={heroBg} type="image/webp" />
@@ -87,23 +101,47 @@ export default function CityPage() {
             <div className="absolute inset-0 bg-black/25" />
           </div>
 
-          <div className="container relative z-10 px-4 mx-auto text-center text-white py-16">
-            <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-accent text-white text-xs md:text-sm font-bold mb-6 shadow-md animate-in fade-in">
+          <div className="container relative z-10 px-4 mx-auto text-center text-white pt-5 pb-8 md:py-16">
+            <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-accent text-white text-xs md:text-sm font-bold mb-3 md:mb-6 shadow-md animate-in fade-in">
               <Sparkles className="h-4 w-4" />
               <span>{city.heroBadge}</span>
             </div>
 
-            <h1 className="font-heading font-extrabold text-4xl md:text-6xl lg:text-7xl leading-tight mb-6 drop-shadow-lg">
+            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-tight mb-2 md:mb-5 drop-shadow-lg">
               {city.heroHeading} <br />
               <span className="text-secondary">{city.heroHighlight}</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-white/95 max-w-3xl mx-auto mb-8 drop-shadow-md leading-relaxed">
+            {/* La calificación sube junto al título; antes iba hasta abajo de los botones. */}
+            <p className="mb-3 md:mb-5 flex items-center justify-center gap-1.5 text-sm md:text-base font-semibold text-white drop-shadow-md">
+              <Star className="h-4 w-4 text-amber-400 fill-amber-400" aria-hidden="true" /> 4.9/5 Calificación
+            </p>
+
+            <p className="text-[0.95rem] md:text-xl text-white/95 max-w-3xl mx-auto mb-4 md:mb-8 drop-shadow-md leading-snug md:leading-relaxed">
               {city.heroSubtitle}
             </p>
 
+            {/* Los tres precios a la vista; cada uno baja a su tarjeta con el detalle. */}
+            <ul className="grid grid-cols-3 gap-2 max-w-md mx-auto mb-4 md:mb-6">
+              {PRECIOS_PORTADILLA.map(({ id, etiqueta, precio, destacado }) => (
+                <li key={id}>
+                  <a
+                    href="#precios"
+                    className={`flex h-full min-h-14 flex-col items-center justify-center rounded-xl bg-white px-1 py-2 text-foreground shadow-md transition hover:bg-white/90 ${
+                      destacado ? "ring-2 ring-accent" : ""
+                    }`}
+                  >
+                    <span className="text-[0.7rem] font-semibold leading-tight text-muted-foreground">{etiqueta}</span>
+                    <span className="font-heading text-lg font-extrabold leading-tight text-primary">
+                      ${precio.toLocaleString("en-US")}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
             {/* Botones de acción principales */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center max-w-md mx-auto">
               <Button
                 size="lg"
                 className="bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-lg px-8 h-14 w-full shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 rounded-2xl"
@@ -133,12 +171,9 @@ export default function CityPage() {
             </div>
 
             {/* Badges de confianza */}
-            <div className="mt-8 flex flex-wrap justify-center gap-6 text-xs md:text-sm font-semibold text-white/90">
+            <div className="mt-4 md:mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs md:text-sm font-semibold text-white/90">
               <span className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-green-400" /> Cero anticipos
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Star className="h-4 w-4 text-amber-400 fill-amber-400" /> 4.9/5 Calificación
               </span>
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-cyan-400" /> Garantía de agua pura
@@ -148,7 +183,7 @@ export default function CityPage() {
         </section>
 
         {/* PRECIOS TRANSPARENTES LOCALES */}
-        <section className="py-16 bg-background">
+        <section id="precios" className="py-16 bg-background scroll-mt-16">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center mb-12">
               <span className="text-accent text-xs font-bold uppercase tracking-widest">
