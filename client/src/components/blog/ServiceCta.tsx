@@ -50,7 +50,7 @@ function BotonWhatsApp({ href, children, className = "" }: { href: string; child
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 font-bold text-white shadow-md transition hover:bg-[#1ebe5a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 font-bold text-whatsapp-ink shadow-md transition hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 ${className}`}
     >
       <MessageCircle className="h-5 w-5 fill-current" />
       {children}
@@ -70,7 +70,7 @@ export function TarjetaServicio({ titulo, compacta = false }: { titulo?: string;
           Lavado de tinaco desde {pesos(PAQUETES[0].precio)}
         </p>
         <Estrellas className="mt-2 text-[11px] text-slate-500" />
-        <BotonWhatsApp href={enlaceWhatsApp(mensaje(titulo))} className="mt-4 h-10 w-full text-sm">
+        <BotonWhatsApp href={enlaceWhatsApp(mensaje(titulo))} className="mt-4 h-11 w-full text-sm">
           Cotizar por WhatsApp
         </BotonWhatsApp>
       </div>
@@ -100,7 +100,7 @@ export function TarjetaServicio({ titulo, compacta = false }: { titulo?: string;
         </BotonWhatsApp>
         <a
           href={`tel:${TELEFONO}`}
-          className="flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline"
+          className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline"
         >
           <PhoneCall className="h-4 w-4" /> 442 501 6667
         </a>

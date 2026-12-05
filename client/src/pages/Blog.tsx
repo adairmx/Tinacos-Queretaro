@@ -119,7 +119,7 @@ export default function Blog() {
                       key={s.buscar}
                       type="button"
                       onClick={() => setBusqueda(activo ? "" : s.buscar)}
-                      className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
+                      className={`inline-flex min-h-11 items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
                         activo
                           ? "border-primary bg-primary text-white"
                           : "border-slate-200 bg-white text-slate-600 hover:border-primary/40 hover:text-primary"
@@ -145,7 +145,7 @@ export default function Blog() {
               <button
                 type="button"
                 onClick={() => setCategoria(null)}
-                className={`flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`inline-flex min-h-11 flex-shrink-0 items-center rounded-full px-4 py-2 text-sm font-semibold transition ${
                   categoria === null ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -156,7 +156,7 @@ export default function Blog() {
                   key={c}
                   type="button"
                   onClick={() => setCategoria(categoria === c ? null : c)}
-                  className={`flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                  className={`inline-flex min-h-11 flex-shrink-0 items-center rounded-full px-4 py-2 text-sm font-semibold transition ${
                     categoria === c ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -213,7 +213,7 @@ export default function Blog() {
                     href={enlaceWhatsApp(`Hola, tengo una duda con mi tinaco o cisterna: ${busqueda.trim()}`)}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-[#25D366] px-6 font-bold text-white shadow-md hover:bg-[#1ebe5a]"
+                    className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-whatsapp px-6 font-bold text-whatsapp-ink shadow-md hover:bg-whatsapp-hover"
                   >
                     <MessageCircle className="h-5 w-5 fill-current" /> Preguntar por WhatsApp
                   </a>

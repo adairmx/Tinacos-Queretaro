@@ -235,7 +235,7 @@ export default function QuickQuoteCard() {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-12 text-base font-bold bg-[#25D366] hover:bg-[#1da851] text-white shadow-lg flex items-center justify-center gap-2 rounded-xl"
+            className="w-full h-12 text-base font-bold bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink shadow-lg flex items-center justify-center gap-2 rounded-xl"
           >
             <MessageCircle className="h-5 w-5 fill-current" />
             {isSubmitting ? "Procesando..." : "Apartar Fecha por WhatsApp"}

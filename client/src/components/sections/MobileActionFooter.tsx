@@ -30,7 +30,7 @@ export default function MobileActionFooter({
 
       <Button
         size="lg"
-        className="flex-1 font-bold bg-[#25D366] hover:bg-[#128C7E] text-white flex items-center justify-center gap-2 h-12 rounded-xl shadow-md text-base"
+        className="flex-1 font-bold bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink flex items-center justify-center gap-2 h-12 rounded-xl shadow-md text-base"
         asChild
       >
         <a

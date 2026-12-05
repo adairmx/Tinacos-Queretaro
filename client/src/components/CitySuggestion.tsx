@@ -60,9 +60,9 @@ export default function CitySuggestion({ currentCity }: { currentCity?: string }
   };
 
   return (
-    <div className="bg-accent text-white" data-testid="city-suggestion">
-      <div className="container mx-auto px-4 py-2 flex items-center justify-center gap-2 text-sm">
-        <Link to={suggestion.href} className="flex items-center gap-1.5 font-semibold hover:underline min-w-0">
+    <div className="bg-accent text-slate-950" data-testid="city-suggestion">
+      <div className="container mx-auto px-4 flex items-center justify-center gap-1 text-sm">
+        <Link to={suggestion.href} className="flex min-h-11 items-center gap-1.5 font-semibold hover:underline min-w-0">
           <MapPin className="h-4 w-4 flex-shrink-0" />
           <span className="truncate">Lavado de tinacos y cisternas en {suggestion.name}</span>
           <span className="hidden sm:inline font-bold whitespace-nowrap">· Ver servicio</span>
@@ -72,7 +72,7 @@ export default function CitySuggestion({ currentCity }: { currentCity?: string }
           type="button"
           onClick={dismiss}
           aria-label="Cerrar sugerencia de ciudad"
-          className="ml-2 p-1 rounded-full hover:bg-white/20 flex-shrink-0"
+          className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/20 flex-shrink-0"
         >
           <X className="h-4 w-4" />
         </button>

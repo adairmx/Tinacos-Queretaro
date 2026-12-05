@@ -106,7 +106,7 @@ export default function CityPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto">
               <Button
                 size="lg"
-                className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-lg px-8 h-14 w-full shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 rounded-2xl"
+                className="bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-lg px-8 h-14 w-full shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 rounded-2xl"
                 asChild
               >
                 <a
@@ -190,7 +190,7 @@ export default function CityPage() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-12 rounded-xl" asChild>
+                <Button className="w-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base h-12 rounded-xl" asChild>
                   <a
                     href={`https://wa.me/5214425016667?text=${encodeURIComponent(`Hola, me interesa agendar el lavado de Tinaco ($1,050) en ${city.name}`)}`}
                     target="_blank"
@@ -232,7 +232,7 @@ export default function CityPage() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-accent hover:bg-accent/90 text-white font-bold h-12 rounded-xl shadow-md" asChild>
+                <Button className="w-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base h-12 rounded-xl shadow-md" asChild>
                   <a
                     href={`https://wa.me/5214425016667?text=${encodeURIComponent(`Hola, me interesa el Paquete Dúo de Tinaco y Cisterna ($2,200) en ${city.name}`)}`}
                     target="_blank"
@@ -266,7 +266,7 @@ export default function CityPage() {
                   </ul>
                 </div>
 
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-12 rounded-xl" asChild>
+                <Button className="w-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base h-12 rounded-xl" asChild>
                   <a
                     href={`https://wa.me/5214425016667?text=${encodeURIComponent(`Hola, me interesa agendar el lavado de Cisterna ($1,350) en ${city.name}`)}`}
                     target="_blank"
@@ -384,7 +384,7 @@ export default function CityPage() {
             </p>
             <Button
               size="lg"
-              className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold text-lg px-8 h-14 shadow-2xl rounded-2xl"
+              className="bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-base sm:text-lg px-5 sm:px-8 h-auto min-h-14 py-3 max-w-full whitespace-normal text-center leading-snug shadow-2xl rounded-2xl"
               asChild
             >
               <a
@@ -392,7 +392,7 @@ export default function CityPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle className="h-6 w-6 mr-2 fill-current" />
+                <MessageCircle className="h-6 w-6 mr-2 flex-shrink-0 fill-current" />
                 Agendar Mi Servicio en {city.name}
               </a>
             </Button>
@@ -401,7 +401,7 @@ export default function CityPage() {
       </main>
 
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppButton soloEscritorio />
       {/* Botones móviles responsivos adaptados a la ciudad */}
       <MobileActionFooter whatsappNumber="5214425016667" />
     </div>
