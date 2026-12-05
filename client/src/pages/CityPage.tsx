@@ -22,8 +22,7 @@ import {
   HelpCircle,
   ThumbsUp
 } from "lucide-react";
-import heroBg from "@assets/generated_images/clean_blue_water_surface_background.webp";
-import heroBgFallback from "@assets/generated_images/clean_blue_water_surface_background.png";
+import HeroImage from "@/components/sections/HeroImage";
 
 /** Los tres precios del encabezado, en el orden de las tarjetas. El monto sale de la lista única del sitio. */
 const ETIQUETAS_CORTAS: Record<Precio["id"], string> = {
@@ -86,23 +85,13 @@ export default function CityPage() {
         {/* En celular va compacto: título, calificación, precios y WhatsApp caben sin bajar (360 × 740). */}
         <section className="relative md:min-h-[85vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <picture>
-              <source srcSet={heroBg} type="image/webp" />
-              <img
-                src={heroBgFallback}
-                alt={`Lavado de tinacos y cisternas en ${city.name}`}
-                className="w-full h-full object-cover"
-                width="1920"
-                height="1080"
-                fetchPriority="high"
-              />
-            </picture>
+            <HeroImage alt={`Lavado de tinacos y cisternas en ${city.name}`} />
             <div className="absolute inset-0 bg-primary/50 mix-blend-multiply" />
             <div className="absolute inset-0 bg-black/25" />
           </div>
 
           <div className="container relative z-10 px-4 mx-auto text-center text-white pt-5 pb-8 md:py-16">
-            <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-accent text-white text-xs md:text-sm font-bold mb-3 md:mb-6 shadow-md animate-in fade-in">
+            <div className="inline-flex items-center gap-2 py-1 px-4 rounded-full bg-accent text-white text-xs md:text-sm font-bold mb-3 md:mb-6 shadow-md">
               <Sparkles className="h-4 w-4" />
               <span>{city.heroBadge}</span>
             </div>
