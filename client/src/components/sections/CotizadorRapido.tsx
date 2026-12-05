@@ -35,7 +35,7 @@ export default function CotizadorRapido({ ciudad }: { ciudad: string }) {
   const enlace = `${NEGOCIO.whatsapp}?text=${encodeURIComponent(mensajeDeCotizacion(servicio, ciudad))}`;
 
   return (
-    <div>
+    <div data-boton="cotizador">
       <p id="cotizador-titulo" className="mb-2 text-xs md:text-sm font-semibold text-white/90 drop-shadow-md">
         Elige tu servicio y agenda por WhatsApp
       </p>

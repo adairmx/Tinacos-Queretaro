@@ -8,7 +8,7 @@ interface WhatsAppButtonProps {
 
 export default function WhatsAppButton({ soloEscritorio = false }: WhatsAppButtonProps) {
   return (
-    <div className={`fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500 ${soloEscritorio ? "hidden md:block" : ""}`}>
+    <div data-boton="flotante" className={`fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-10 duration-1000 delay-500 ${soloEscritorio ? "hidden md:block" : ""}`}>
       <Button
         size="icon"
         className="h-16 w-16 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink [&_svg]:size-9 shadow-[0_4px_14px_rgba(37,211,102,0.5)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.6)] hover:scale-110 transition-all duration-300 p-0"

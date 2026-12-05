@@ -8,6 +8,7 @@
  * - Contacto: tocar cualquier botón de WhatsApp o de llamada (Meta `Contact`, Google `contacto`).
  * - Lead: mandar el formulario de contacto o el cotizador (Meta `Lead`, Google `generate_lead`).
  * Cada uno lleva la ciudad de la página y, si se sabe, el paquete.
+ * El contacto lleva además `boton`: de qué botón salió (ver `Boton`).
  */
 /** «Píxel de Lavado de tinacos», portafolio Icarus MKT. Es el mismo que usaba el sitio de WordPress hasta 2025. */
 export const META_PIXEL_ID = "1290915891112062";
@@ -78,6 +79,26 @@ export function ciudadDeLaPagina(ruta = window.location.pathname) {
   return !slug ? "queretaro" : slug;
 }
 
+/**
+ * De qué botón salió un contacto. Se marca en el HTML con `data-boton="..."`, en el propio botón o en la sección
+ * que lo contiene (gana la marca más cercana al botón), y viaja como parámetro `boton` del evento de contacto.
+ * Un botón sin marca manda el evento igual, sólo que sin `boton`.
+ */
+export type Boton =
+  | "encabezado" // primera pantalla de la portada o de una ciudad
+  | "cotizador" // cotizador de dos toques de las ciudades
+  | "tarjeta_precio" // tarjetas de la sección de precios
+  | "cierre" // franja final "¿Listo para tener agua limpia…?"
+  | "barra_abajo" // barra fija de Llamar / WhatsApp en celular
+  | "flotante" // botón redondo de WhatsApp en escritorio
+  | "seccion_contacto" // teléfono junto al formulario de contacto
+  | "pie" // pie de página
+  | "articulo"; // llamados a la acción dentro de un artículo del blog
+
+function botonDelEnlace(enlace: Element) {
+  return enlace.closest<HTMLElement>("[data-boton]")?.dataset.boton;
+}
+
 function paqueteDelTexto(texto: string) {
   if (/d[uú]o|ambos|tinaco y cisterna/i.test(texto)) return "duo";
   if (/cisterna|aljibe/i.test(texto)) return "cisterna";
@@ -94,7 +115,7 @@ export function vistaDePagina(ruta: string) {
 export function contacto(canal: "whatsapp" | "telefono", extra: Datos = {}) {
   const datos: Datos = { ciudad: ciudadDeLaPagina(), canal, ...extra };
   if (!PRODUCCION) return void console.debug("[medición] contacto", datos);
-  window.fbq?.("track", "Contact", { content_category: datos.ciudad, content_name: datos.paquete, canal });
+  window.fbq?.("track", "Contact", { content_category: datos.ciudad, content_name: datos.paquete, canal, boton: datos.boton });
   window.gtag?.("event", "contacto", datos);
 }
 
@@ -119,6 +140,7 @@ export function iniciarMedicion() {
       const enlace = (evento.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!enlace) return;
       const href = enlace.href;
+      const boton = botonDelEnlace(enlace);
       if (/wa\.me|api\.whatsapp\.com|whatsapp:\/\//i.test(href)) {
         let texto = "";
         try {
@@ -126,9 +148,9 @@ export function iniciarMedicion() {
         } catch {
           /* enlace raro: se cuenta igual, sin paquete */
         }
-        contacto("whatsapp", { paquete: paqueteDelTexto(texto + " " + enlace.innerText) });
+        contacto("whatsapp", { paquete: paqueteDelTexto(texto + " " + enlace.innerText), boton });
       } else if (href.startsWith("tel:")) {
-        contacto("telefono");
+        contacto("telefono", { boton });
       }
     },
     true,

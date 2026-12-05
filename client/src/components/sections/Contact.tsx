@@ -53,7 +53,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-primary/5">
+    <section id="contact" data-boton="seccion_contacto" className="py-20 bg-primary/5">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
           <div>

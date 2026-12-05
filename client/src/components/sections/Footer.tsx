@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { SiteSettings } from "@shared/schema";
+import { NEGOCIO } from "@shared/seo";
 
 export default function Footer() {
   const { data: settings } = useQuery<SiteSettings>({
@@ -9,7 +10,7 @@ export default function Footer() {
   const siteTitle = settings?.title || "MonsterCo";
 
   return (
-    <footer className="bg-slate-900 text-white py-12">
+    <footer data-boton="pie" className="bg-slate-900 text-white py-12">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
@@ -34,7 +35,7 @@ export default function Footer() {
             <h4 className="font-bold mb-4">Contacto</h4>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>Querétaro, Qro. México</li>
-              <li>Tel: 442 501 6667</li>
+              <li><a href={`tel:${NEGOCIO.telefono}`} className="inline-flex min-h-11 items-center hover:text-white transition-colors">Tel: 442 501 6667</a></li>
               <li>lavadodetinacosqueretaro@gmail.com</li>
             </ul>
           </div>

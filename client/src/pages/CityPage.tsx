@@ -72,7 +72,7 @@ export default function CityPage() {
       <main>
         {/* HERO LOCAL */}
         {/* En celular va compacto: título, calificación, precios y WhatsApp caben sin bajar (360 × 740). */}
-        <section className="relative md:min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <section data-boton="encabezado" className="relative md:min-h-[85vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
             <HeroImage alt={`Lavado de tinacos y cisternas en ${city.name}`} />
             <div className="absolute inset-0 bg-primary/50 mix-blend-multiply" />
@@ -129,7 +129,7 @@ export default function CityPage() {
         </section>
 
         {/* PRECIOS TRANSPARENTES LOCALES */}
-        <section id="precios" className="py-16 bg-background scroll-mt-16">
+        <section id="precios" data-boton="tarjeta_precio" className="py-16 bg-background scroll-mt-16">
           <div className="container mx-auto px-4 max-w-6xl">
             <div className="text-center mb-12">
               <span className="text-accent text-xs font-bold uppercase tracking-widest">
@@ -358,7 +358,7 @@ export default function CityPage() {
         </section>
 
         {/* BANNER FINAL DE CONVERSIÓN */}
-        <section className="py-16 bg-gradient-to-r from-primary to-slate-900 text-white text-center">
+        <section data-boton="cierre" className="py-16 bg-gradient-to-r from-primary to-slate-900 text-white text-center">
           <div className="container mx-auto px-4 max-w-3xl">
             <h2 className="font-heading text-3xl md:text-4xl font-extrabold mb-4">
               ¿Listo para tener agua limpia y segura en {city.name}?
