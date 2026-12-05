@@ -2,10 +2,14 @@ import type { Plugin } from "vite";
 
 /**
  * Las páginas que no son de entrada de anuncios (blog, artículo, términos) van en archivos aparte
- * (`React.lazy` en `client/src/App.tsx`). Sin ayuda, quien entra directo a un artículo los pide en fila:
+ * (`client/src/rutas-diferidas.tsx`). Sin ayuda, quien entra directo a un artículo los pide en fila:
  * primero el paquete principal y, sólo cuando éste ya corrió, el del artículo. Este plugin deja en el
  * `<head>` un script mínimo que, según la dirección, pide los archivos de esa página desde el principio,
  * junto con el paquete principal.
+ *
+ * En un artículo pide además sus datos (`/api/blog/<slug>`): la app los necesita en cuanto arranca, y así
+ * la función y la base de datos trabajan mientras baja el código. Tiene que coincidir con la petición de
+ * `client/src/lib/queryClient.ts` (misma dirección, con credenciales); si no, el navegador la haría dos veces.
  *
  * Va dentro de `index.html` porque `api/page.ts` usa ese mismo HTML para todas las rutas. El panel de
  * administración no se adelanta: no es de clientes.
@@ -63,9 +67,11 @@ export function precargaRutasPlugin(): Plugin {
         if (!casos.length) return html;
 
         const script =
-          `(function(){var p=location.pathname.replace(/\\/+$/,"")||"/",a=${casos.join("")}[];` +
-          `for(var i=0;i<a.length;i++){var l=document.createElement("link");l.rel="modulepreload";` +
-          `l.crossOrigin="";l.href=a[i];document.head.appendChild(l)}})()`;
+          `(function(){var d=document,p=location.pathname.replace(/\\/+$/,"")||"/",a=${casos.join("")}[],l,i;` +
+          `for(i=0;i<a.length;i++){l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=a[i];d.head.appendChild(l)}` +
+          // Datos del artículo: /blog/<slug> pide /api/blog/<slug>.
+          `if(p.indexOf("/blog/")==0&&p.indexOf("/",6)<0){l=d.createElement("link");l.rel="preload";l.as="fetch";` +
+          `l.crossOrigin="use-credentials";l.href="/api"+p;d.head.appendChild(l)}})()`;
 
         // Arriba del todo, antes de la hoja de estilo: un script en línea que va después de un
         // `<link rel="stylesheet">` no corre hasta que ese CSS termina de bajar.

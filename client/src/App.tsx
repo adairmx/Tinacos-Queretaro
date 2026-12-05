@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, type ComponentType, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { vistaDePagina } from "@/lib/medicion";
 import { queryClient } from "./lib/queryClient";
@@ -10,57 +10,12 @@ import NotFound from "@/pages/not-found";
 // Portada y ciudades son a donde llegan los anuncios: van en el paquete principal, sin esperar otro archivo.
 import Home from "@/pages/Home";
 import CityPage from "@/pages/CityPage";
+// El blog, los términos y el panel se bajan aparte, sólo al visitarlos.
+import { AdminBlog, AdminLeads, Articulo, Blog, Terminos, precargarRuta } from "./rutas-diferidas";
 
-type Modulo = { default: ComponentType };
-
-const RECARGA_POR_VERSION = "recarga-por-version";
-
-/**
- * Al publicar una versión nueva cambian los nombres de los archivos, y una pestaña abierta desde antes
- * pide uno que ya no existe. Se recarga una vez (no más de una por minuto) para traer la versión nueva.
- */
-function conRecarga<T extends Modulo>(cargar: () => Promise<T>) {
-  return () =>
-    cargar().catch((error: unknown) => {
-      try {
-        const ultima = Number(sessionStorage.getItem(RECARGA_POR_VERSION) ?? 0);
-        if (Date.now() - ultima > 60_000) {
-          sessionStorage.setItem(RECARGA_POR_VERSION, String(Date.now()));
-          window.location.reload();
-          return new Promise<T>(() => {}); // la página se está recargando: se queda la pantalla de espera
-        }
-      } catch {
-        /* sin sessionStorage (modo privado estricto): se reporta el error tal cual */
-      }
-      throw error;
-    });
-}
-
-// El resto de las páginas se baja sólo al visitarlas. El blog trae el lector de Markdown, que pesa casi
-// tanto como todo lo demás junto, y el panel de administración no le sirve a ningún cliente.
-// `vite-plugin-precarga-rutas.ts` adelanta estos archivos desde el HTML cuando se entra directo a ellas.
-const cargarBlog = conRecarga(() => import("@/pages/Blog"));
-const cargarArticulo = conRecarga(() => import("@/pages/BlogPost"));
-const cargarTerminos = conRecarga(() => import("@/pages/Terminos"));
-const Blog = lazy(cargarBlog);
-const BlogPost = lazy(cargarArticulo);
-const Terminos = lazy(cargarTerminos);
-const AdminBlog = lazy(conRecarga(() => import("@/pages/AdminBlog")));
-const AdminLeads = lazy(conRecarga(() => import("@/pages/AdminLeads")));
 // Los avisos emergentes (formulario enviado, error) nunca se ven al entrar: su librería baja después del
 // primer dibujo. Un aviso lanzado antes de que llegue no se pierde: `use-toast` lo guarda y aparece al llegar.
 const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
-
-function cargaDeLaRuta(ruta: string) {
-  if (ruta === "/blog") return cargarBlog;
-  if (ruta.startsWith("/blog/")) return cargarArticulo;
-  if (ruta === "/terminos") return cargarTerminos;
-  return undefined;
-}
-
-const sinError = () => {
-  /* adelantar es opcional: si falla, se vuelve a intentar al entrar a la página */
-};
 
 /** Manda una vista de página a Meta y Google en cada cambio de ruta (el sitio no recarga al navegar). */
 function MedirVistas() {
@@ -77,7 +32,7 @@ function AdelantarPaginas() {
     const alTocar = (evento: Event) => {
       const enlace = (evento.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!enlace || enlace.origin !== window.location.origin) return;
-      cargaDeLaRuta(enlace.pathname)?.().catch(sinError);
+      precargarRuta(enlace.pathname);
     };
     const opciones = { passive: true, capture: true };
     document.addEventListener("touchstart", alTocar, opciones);
@@ -91,7 +46,7 @@ function AdelantarPaginas() {
   // Quien está en la lista del blog casi siempre abre un artículo.
   useEffect(() => {
     if (pathname !== "/blog") return;
-    const espera = window.setTimeout(() => cargarArticulo().catch(sinError), 2000);
+    const espera = window.setTimeout(() => void Articulo.cargar().catch(() => undefined), 2000);
     return () => window.clearTimeout(espera);
   }, [pathname]);
 
@@ -133,11 +88,11 @@ function App() {
         </Suspense>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/blog" element={publica(<Blog />)} />
-          <Route path="/blog/:slug" element={publica(<BlogPost />)} />
-          <Route path="/admin/blog" element={admin(<AdminBlog />)} />
-          <Route path="/admin/leads" element={admin(<AdminLeads />)} />
-          <Route path="/terminos" element={publica(<Terminos />)} />
+          <Route path="/blog" element={publica(<Blog.Pagina />)} />
+          <Route path="/blog/:slug" element={publica(<Articulo.Pagina />)} />
+          <Route path="/admin/blog" element={admin(<AdminBlog.Pagina />)} />
+          <Route path="/admin/leads" element={admin(<AdminLeads.Pagina />)} />
+          <Route path="/terminos" element={publica(<Terminos.Pagina />)} />
 
           {/* Rutas SEO Local por Metrópoli */}
           <Route path="/queretaro" element={<Navigate to="/" replace />} />
