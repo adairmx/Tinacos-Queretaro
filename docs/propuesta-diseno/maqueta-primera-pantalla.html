@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta: primera pantalla en celular (propuesta)</title>
+<style>
+  :root { --azul:#0a85c2; --azul-oscuro:#0b2a3d; --aqua:#cdf3f8; --naranja:#f49d25; --verde:#25d366; --verde-texto:#062b14; --tinta:#0f172a; --gris:#5b6776; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; background:#eef2f6; color:var(--tinta); padding:24px 16px 48px; line-height:1.45; }
+  h1.doc { font-size:1.5rem; max-width:60rem; margin:0 auto 6px; }
+  p.doc { max-width:60rem; margin:0 auto 24px; color:var(--gris); }
+  .fila { display:flex; flex-wrap:wrap; gap:32px; justify-content:center; align-items:flex-start; }
+  figure { width:375px; max-width:100%; }
+  figcaption { font-weight:700; margin-bottom:10px; font-size:1.05rem; }
+  figcaption small { display:block; font-weight:400; color:var(--gris); font-size:.85rem; }
+  .cel { width:375px; max-width:100%; height:740px; border-radius:28px; overflow:hidden; background:#fff; position:relative; box-shadow:0 12px 40px rgba(15,23,42,.18); border:6px solid #0f172a; }
+  .barra { height:56px; display:flex; align-items:center; gap:8px; padding:0 12px; border-bottom:1px solid #e3e8ee; background:#fff; }
+  .logo { font-weight:900; font-size:1.25rem; letter-spacing:.5px; }
+  .logo small { display:block; font-size:.55rem; font-weight:700; letter-spacing:.8px; text-transform:uppercase; }
+  .ciudad { margin-left:auto; border:1px solid #cfe3ee; background:#f1f8fc; border-radius:999px; padding:6px 10px; font-size:.8rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:130px; }
+  .menu { width:44px; height:44px; display:grid; place-items:center; font-size:1.4rem; flex:none; }
+  .hero { background:linear-gradient(160deg,#0b3a55,#0a85c2 70%,#3bb3e0); color:#fff; padding:18px 16px 20px; }
+  .foto { height:150px; border-radius:16px; border:2px dashed rgba(255,255,255,.7); display:grid; place-items:center; text-align:center; font-size:.85rem; padding:12px; background:rgba(255,255,255,.08); margin-bottom:14px; }
+  .hero h2 { font-size:1.65rem; line-height:1.12; font-weight:800; }
+  .hero h2 span { color:var(--aqua); }
+  .estrellas { margin-top:10px; font-size:.9rem; font-weight:600; display:flex; align-items:center; gap:6px; }
+  .estrellas b { color:#ffd34d; letter-spacing:1px; }
+  .precios { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0; }
+  .precio { background:#fff; color:var(--tinta); border-radius:12px; padding:8px 6px; text-align:center; }
+  .precio small { display:block; font-size:.7rem; color:var(--gris); font-weight:600; }
+  .precio strong { font-size:1.1rem; color:var(--azul); }
+  .precio.duo { outline:2px solid var(--naranja); }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; height:54px; border-radius:14px; font-weight:800; font-size:1.05rem; text-decoration:none; }
+  .wa { background:var(--verde); color:var(--verde-texto); }
+  .tel { margin-top:8px; border:1.5px solid rgba(255,255,255,.7); color:#fff; height:48px; font-size:.95rem; }
+  .promesas { display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:12px; font-size:.8rem; font-weight:600; }
+  .sigue { padding:14px 16px; }
+  .sigue h3 { font-size:1rem; margin-bottom:8px; }
+  .resena { border:1px solid #e3e8ee; border-radius:12px; padding:10px 12px; font-size:.85rem; color:#334155; }
+  .resena b { color:#f5a300; }
+  .pie { position:absolute; left:0; right:0; bottom:0; display:flex; gap:8px; padding:8px 12px; background:#fff; border-top:1px solid #e3e8ee; }
+  .pie a { flex:1; height:46px; border-radius:12px; display:grid; place-items:center; font-weight:800; text-decoration:none; }
+  .pie .l { border:1.5px solid var(--azul); color:var(--azul); }
+  .pie .w { background:var(--verde); color:var(--verde-texto); }
+  /* "Hoy" */
+  .hoy .hero { min-height:600px; display:flex; flex-direction:column; justify-content:center; text-align:center; padding:24px 16px; }
+  .hoy .hero h2 { font-size:2.1rem; }
+  .hoy .ciudad { max-width:none; overflow:visible; }
+  .hoy .menu { margin-right:-52px; }
+  .hoy .etiqueta { align-self:center; background:var(--naranja); border-radius:999px; padding:4px 12px; font-size:.75rem; font-weight:700; margin-bottom:16px; }
+  .hoy .sub { margin:14px 0 18px; font-size:1rem; opacity:.95; }
+  .hoy .wa { color:#fff; }
+  .flotante { position:absolute; right:14px; bottom:34px; width:60px; height:60px; border-radius:50%; background:var(--verde); display:grid; place-items:center; color:#fff; font-weight:800; box-shadow:0 4px 14px rgba(37,211,102,.5); }
+  .hoy .pie .w { color:#fff; }
+  ul.notas { max-width:60rem; margin:28px auto 0; padding-left:20px; color:#334155; }
+  ul.notas li { margin-bottom:6px; }
+</style>
+</head>
+<body>
+<h1 class="doc">Maqueta: primera pantalla de una ciudad en celular</h1>
+<p class="doc">Boceto para platicar la idea, no es el diseño final. Ejemplo con Toluca. Los textos del lado derecho ya existen hoy en la página (más abajo); sólo se suben a la primera pantalla.</p>
+
+<div class="fila">
+  <figure class="hoy">
+    <figcaption>Hoy <small>No se ve precio, el menú queda fuera de la pantalla y el botón flotante tapa al de abajo.</small></figcaption>
+    <div class="cel">
+      <div class="barra"><div class="logo">MonsterCo<small>Lavado de tinacos y cisternas</small></div><div class="ciudad">📍 Toluca y Metepec ⌄</div><div class="menu">☰</div></div>
+      <div class="hero">
+        <div class="etiqueta">✨ Servicio Profesional en Valle de Toluca</div>
+        <h2>Lavado de Tinacos <span>y Cisternas en Toluca y Metepec</span></h2>
+        <p class="sub">Agua cristalina garantizada para residencias y comercios en Toluca, Metepec, Lerma y San Mateo Atenco.</p>
+        <a class="btn wa" href="#">Cotizar por WhatsApp</a>
+        <a class="btn tel" href="#">Llamar Directo</a>
+        <div class="promesas" style="justify-content:center"><span>✓ Cero anticipos</span><span>★ 4.9/5 Calificación</span><span>🛡 Garantía de agua pura</span></div>
+      </div>
+      <div class="flotante">WA</div>
+      <div class="pie"><a class="l" href="#">Llamar</a><a class="w" href="#">WhatsApp</a></div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>Propuesta <small>En 3 segundos se entiende qué es, cuánto cuesta, quién lo avala y cómo pedirlo.</small></figcaption>
+    <div class="cel">
+      <div class="barra"><div class="logo">MonsterCo<small>Tinacos y cisternas</small></div><div class="ciudad">📍 Toluca y Metepec</div><div class="menu">☰</div></div>
+      <div class="hero">
+        <div class="foto">FOTO REAL<br>técnico de MonsterCo lavando un tinaco<br>(o antes / después)</div>
+        <h2>Lavado de Tinacos <span>y Cisternas en Toluca y Metepec</span></h2>
+        <div class="estrellas"><b>★★★★★</b> 4.9 en Google · ver reseñas</div>
+        <div class="precios">
+          <div class="precio"><small>Tinaco</small><strong>$1,050</strong></div>
+          <div class="precio duo"><small>Tinaco + cisterna</small><strong>$2,200</strong></div>
+          <div class="precio"><small>Cisterna</small><strong>$1,350</strong></div>
+        </div>
+        <a class="btn wa" href="#">💬 Agendar por WhatsApp</a>
+        <div class="promesas"><span>✓ Cero anticipos</span><span>✓ Precio fijo</span><span>✓ Pagas al terminar</span></div>
+      </div>
+      <div class="sigue">
+        <h3>Lo que dicen en Google</h3>
+        <div class="resena"><b>★★★★★</b> Reseña real, copiada tal cual de Google, con nombre y fecha.</div>
+      </div>
+      <div class="pie"><a class="l" href="#">📞 Llamar</a><a class="w" href="#">💬 WhatsApp</a></div>
+    </div>
+  </figure>
+</div>
+
+<ul class="notas">
+  <li><strong>Lo que cambia:</strong> foto real arriba, calificación de Google junto al título, los tres precios a la vista, un solo botón verde con letra oscura (se lee mejor al sol), el menú cabe en la pantalla y desaparece el botón flotante repetido.</li>
+  <li><strong>Lo que no cambia:</strong> título, precios, promesas y canales de contacto. Los anuncios del blog no se tocan.</li>
+  <li><strong>En la portada (Querétaro):</strong> esta misma idea agregaría la línea de calificación y los precios arriba. Eso es agregar texto a la primera pantalla, así que sólo se haría con tu visto bueno.</li>
+</ul>
+</body>
+</html>
