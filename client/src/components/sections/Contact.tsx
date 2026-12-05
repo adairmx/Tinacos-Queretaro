@@ -162,11 +162,13 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
+                {/* Opcional: no lleva `required` y el servidor acepta el lead sin notas. Va más baja para que el formulario se vea corto. */}
                 <label htmlFor="message" className="text-sm font-medium">Mensaje</label>
                 <Textarea
                   id="message"
+                  aria-required="false"
                   placeholder="¿De qué tamaño es tu tinaco/cisterna? ¿En qué zona te ubicas?"
-                  rows={4}
+                  rows={2}
                   value={form.message}
                   onChange={(e) => updateField("message", e.target.value)}
                 />

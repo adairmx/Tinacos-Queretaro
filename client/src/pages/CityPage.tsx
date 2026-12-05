@@ -1,7 +1,7 @@
 import { useParams, useLocation, Link } from "react-router-dom";
 import { useSeo } from "@/hooks/use-seo";
 import { citiesData } from "@shared/cities";
-import { ciudadLd, nombreCiudad, PRECIOS, respuestaDirecta, type Precio } from "@shared/seo";
+import { ciudadLd, nombreCiudad, respuestaDirecta } from "@shared/seo";
 import { notaDePrecio, TERMINOS_PATH } from "@shared/terminos";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
@@ -23,19 +23,7 @@ import {
   ThumbsUp
 } from "lucide-react";
 import HeroImage from "@/components/sections/HeroImage";
-
-/** Los tres precios del encabezado, en el orden de las tarjetas. El monto sale de la lista única del sitio. */
-const ETIQUETAS_CORTAS: Record<Precio["id"], string> = {
-  tinaco: "Tinaco",
-  duo: "Tinaco + cisterna",
-  cisterna: "Cisterna",
-};
-const PRECIOS_PORTADILLA = (["tinaco", "duo", "cisterna"] as const).map((id) => ({
-  id,
-  etiqueta: ETIQUETAS_CORTAS[id],
-  precio: PRECIOS.find((p) => p.id === id)!.precio,
-  destacado: id === "duo",
-}));
+import CotizadorRapido from "@/components/sections/CotizadorRapido";
 
 export default function CityPage() {
   const { citySlug } = useParams<{ citySlug: string }>();
@@ -110,41 +98,9 @@ export default function CityPage() {
               {city.heroSubtitle}
             </p>
 
-            {/* Los tres precios a la vista; cada uno baja a su tarjeta con el detalle. */}
-            <ul className="grid grid-cols-3 gap-2 max-w-md mx-auto mb-4 md:mb-6">
-              {PRECIOS_PORTADILLA.map(({ id, etiqueta, precio, destacado }) => (
-                <li key={id}>
-                  <a
-                    href="#precios"
-                    className={`flex h-full min-h-14 flex-col items-center justify-center rounded-xl bg-white px-1 py-2 text-foreground shadow-md transition hover:bg-white/90 ${
-                      destacado ? "ring-2 ring-accent" : ""
-                    }`}
-                  >
-                    <span className="text-[0.7rem] font-semibold leading-tight text-muted-foreground">{etiqueta}</span>
-                    <span className="font-heading text-lg font-extrabold leading-tight text-primary">
-                      ${precio.toLocaleString("en-US")}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            {/* Botones de acción principales */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center max-w-md mx-auto">
-              <Button
-                size="lg"
-                className="bg-whatsapp hover:bg-whatsapp-hover text-whatsapp-ink font-bold text-lg px-8 h-14 w-full shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-2 rounded-2xl"
-                asChild
-              >
-                <a
-                  href={`https://wa.me/5214425016667?text=${defaultMsg}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MessageCircle className="h-6 w-6 fill-current" />
-                  Cotizar por WhatsApp
-                </a>
-              </Button>
+            {/* Cotizador de dos toques: se elige el servicio (con su precio a la vista) y se abre WhatsApp con el mensaje armado. */}
+            <div className="flex flex-col gap-3 max-w-md mx-auto">
+              <CotizadorRapido ciudad={city.name} />
 
               <Button
                 size="lg"
