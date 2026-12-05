@@ -30,19 +30,16 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     
-    <!-- DNS Prefetch -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    
-    <!-- Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Optimized Google Fonts with font-display swap -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Passion+One:wght@400;700;900&display=swap" rel="stylesheet" />
-    
+    <!-- Letras: se sirven desde el sitio (client/src/fuentes.css). Sólo se adelanta la de la marca del menú
+         (Passion One, 7 KB), porque su letra de reemplazo no se le parece en nada. Montserrat e Inter bajan
+         cuando la página ya se dibujó: medido en 3G lento, adelantar Montserrat (36 KB) retrasaba 1 s el
+         código, que es lo que de verdad hace falta para ver algo. -->
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/passion-one-latin-900.woff2" crossorigin />
+
     <!-- Datos estructurados y estilo del contenido sin JavaScript: los pone vite-plugin-seo.ts desde shared/seo.ts -->
-    <script defer src="https://mente-maestra-seven.vercel.app/t.js" data-site="vercel:tinacos-queretaro"></script>
+    <!-- Contador de visitas. Va con `async` y no `defer`: un script `defer` se ejecuta antes que la app, así
+         que si ese servidor tarda, la página se queda en blanco esperándolo. -->
+    <script async src="https://mente-maestra-seven.vercel.app/t.js" data-site="vercel:tinacos-queretaro"></script>
   </head>
   <body>
     <div id="root"></div>

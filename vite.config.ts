@@ -5,6 +5,7 @@ import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { metaImagesPlugin } from "./vite-plugin-meta-images";
 import { seoPlugin } from "./vite-plugin-seo";
+import { precargaRutasPlugin } from "./vite-plugin-precarga-rutas";
 
 export default defineConfig({
   plugins: [
@@ -13,6 +14,7 @@ export default defineConfig({
     tailwindcss(),
     metaImagesPlugin(),
     seoPlugin(),
+    precargaRutasPlugin(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
@@ -43,9 +45,12 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       output: {
+        // Librerías que casi nunca cambian, aparte del código del sitio: así una publicación nueva no obliga
+        // a quien ya visitó a bajarlas otra vez. Sólo se listan las que usan la portada y las ciudades; lo
+        // demás (lector de Markdown, panel) se va solo a los archivos de sus páginas (ver App.tsx).
         manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'ui-vendor': ['@radix-ui/react-accordion', '@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
+          'react-vendor': ['react', 'react-dom', 'react-dom/client', 'scheduler', 'react-router-dom'],
+          'ui-vendor': ['@radix-ui/react-accordion', '@radix-ui/react-dialog'],
         },
       },
     },

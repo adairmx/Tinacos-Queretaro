@@ -1,0 +1,41 @@
+/*
+ * Letras del sitio, servidas desde el propio dominio (antes venían de Google Fonts: otra conexión y una
+ * hoja de estilo que frenaba el primer dibujo). Son los mismos archivos woff2, subconjunto latin, que
+ * entregaba Google; las tres familias tienen licencia SIL Open Font License 1.1 (ver fonts/LICENCIAS.txt).
+ *
+ * Inter y Montserrat son variables: un solo archivo trae todos sus pesos. El rango de `font-weight` es el
+ * que se pedía a Google (Inter 300–700, Montserrat 400–800); no lo amplíes sin querer cambiar el diseño,
+ * porque hoy un `font-black` sobre estas familias se dibuja con el peso más alto del rango.
+ * De Passion One sólo se usa el 900 (la palabra «MonsterCo» del menú y del pie).
+ *
+ * `client/index.html` sólo precarga Passion One; ahí mismo dice por qué las otras dos no.
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./fonts/inter-latin-wght.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./fonts/montserrat-latin-wght.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Passion One";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("./fonts/passion-one-latin-900.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

@@ -1,0 +1,9 @@
+Letras del sitio (subconjunto latin, formato woff2), tal como las distribuye Google Fonts.
+Las tres se publican bajo la SIL Open Font License, versión 1.1: https://openfontlicense.org
+
+inter-latin-wght.woff2        Inter (variable, eje de peso)        Copyright The Inter Project Authors        https://github.com/rsms/inter
+montserrat-latin-wght.woff2   Montserrat (variable, eje de peso)   Copyright The Montserrat Project Authors   https://github.com/JulietaUla/Montserrat
+passion-one-latin-900.woff2   Passion One Black (900)              Copyright Fontstage                        https://fonts.google.com/specimen/Passion+One
+
+Para actualizarlas: abre https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Montserrat:wght@400..800&family=Passion+One:wght@900
+con un navegador actual y baja el archivo del bloque «latin» de cada familia.
