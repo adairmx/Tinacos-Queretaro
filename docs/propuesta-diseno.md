@@ -77,7 +77,7 @@ Son cinco textos fijos con iniciales y fechas que nunca cambian («Hace 2 semana
 
 Lo bueno según Google es que lo principal aparezca en 2.5 s o menos. La prueba lenta es una simulación de laboratorio exigente (1.6 Mbps y procesador 4 veces más lento), así que los números reales de tus visitantes serán mejores; conviene confirmarlos en el reporte «Métricas web principales» de Search Console.
 
-Por qué pasa: la página se queda en blanco hasta que baja y arranca todo el programa del sitio (684 KB, 213 KB comprimido). Ese paquete incluye el panel de administración, que ningún cliente usa. Además se bajan 3 familias de letra (13 archivos) y la misma foto de 1920 px para celular y computadora.
+Por qué pasa: la página se queda en blanco hasta que baja y arranca todo el programa del sitio (684 KB, 213 KB comprimido). Ese paquete incluye el panel de administración, que ningún cliente usa. Además se bajan 3 familias de letra (13 archivos) y la misma foto para celular y computadora (corrección: mide 1024 × 1024 px y pesa 86 KB; el código la declaraba de 1920 px).
 
 Otros dos detalles: el texto del encabezado entra con una animación de un segundo, y en los artículos el contenido brinca al cargar (0.15 a 1.0 en la medida de Google; lo bueno es 0.1 o menos).
 
