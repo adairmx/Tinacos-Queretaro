@@ -1,3 +1,10 @@
+import { PRECIOS } from "./seo.js";
+
+// Los títulos y descripciones que ve Google llevan el precio; sale de PRECIOS para que nunca se contradigan.
+const desde = (id: "tinaco" | "cisterna") =>
+  `$${PRECIOS.find((p) => p.id === id)!.precio.toLocaleString("en-US")}`;
+const DESDE = { tinaco: desde("tinaco"), cisterna: desde("cisterna") };
+
 export interface CitySEOData {
   slug: string;
   name: string;
@@ -23,8 +30,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "cdmx",
     name: "Ciudad de México (CDMX)",
     state: "CDMX",
-    seoTitle: "Lavado de Tinacos y Cisternas en CDMX | Servicio Profesional Garantizado",
-    seoDescription: "Servicio experto de lavado y desinfección de tinacos y cisternas en CDMX y zona metropolitana. Retiro de lodos, desinfección profunda y atención rápida en las 16 alcaldías.",
+    seoTitle: `Lavado de Tinacos y Cisternas en CDMX desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en CDMX desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de lodo y desinfección en las 16 alcaldías. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos cdmx",
       "lavado de cisternas cdmx",
@@ -71,8 +78,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "edomex",
     name: "Estado de México (Edomex)",
     state: "Estado de México",
-    seoTitle: "Lavado de Tinacos y Cisternas en Edomex | Zona Metropolitana y Poniente",
-    seoDescription: "Servicio profesional de limpieza y desinfección de tinacos y cisternas en Naucalpan, Huixquilucan, Tlalnepantla, Atizapán y zona conurbada del Edomex.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Edomex desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Edomex desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Naucalpan, Huixquilucan, Tlalnepantla y Atizapán. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos edomex",
       "lavado de cisternas naucalpan",
@@ -115,8 +122,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "guadalajara",
     name: "Guadalajara y Zapopan",
     state: "Jalisco",
-    seoTitle: "Lavado de Tinacos y Aljibes en Guadalajara y Zapopan | Servicio Profesional",
-    seoDescription: "Limpieza y desinfección profunda de tinacos, aljibes y cisternas en Guadalajara, Zapopan y Zona Metropolitana. Equipo a presión, desazolve y garantía de agua pura.",
+    seoTitle: `Lavado de Tinacos y Aljibes en Guadalajara desde ${DESDE.tinaco}`,
+    seoDescription: `Limpieza de tinacos en Guadalajara y Zapopan desde ${DESDE.tinaco} y aljibes desde ${DESDE.cisterna}. Retiro de lodo y desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de aljibes guadalajara",
       "lavado de tinacos guadalajara",
@@ -193,8 +200,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "puebla",
     name: "Puebla y Cholula",
     state: "Puebla",
-    seoTitle: "Lavado de Tinacos y Cisternas en Puebla y Cholula | Agua Limpia Garantizada",
-    seoDescription: "Servicio profesional de limpieza y desinfección de tinacos y cisternas en Puebla, Angelópolis y Cholula. Eliminación de sarro, lodos y desinfección bactericida.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Puebla desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Puebla y Cholula desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de lodo y desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos puebla",
       "lavado de cisternas puebla",
@@ -231,8 +238,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "toluca",
     name: "Toluca y Metepec",
     state: "Estado de México",
-    seoTitle: "Lavado de Tinacos y Cisternas en Toluca y Metepec | Servicio Profesional",
-    seoDescription: "Limpieza y desinfección de tinacos y cisternas en Toluca, Metepec, Lerma y San Mateo Atenco. Extracción de sedimentos y lodos con equipo profesional.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Toluca desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Toluca y Metepec desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de lodo y desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos toluca",
       "lavado de cisternas metepec",
@@ -267,8 +274,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "cuernavaca",
     name: "Cuernavaca y Jiutepec",
     state: "Morelos",
-    seoTitle: "Lavado de Tinacos y Cisternas en Cuernavaca | Casas y Residencias",
-    seoDescription: "Servicio profesional de limpieza y desinfección de tinacos y cisternas en Cuernavaca, Jiutepec y Temixco. Ideal para casas de descanso y residencias.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Cuernavaca desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Cuernavaca y Jiutepec desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Casas y residencias. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos cuernavaca",
       "lavado de cisternas cuernavaca",
@@ -303,8 +310,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "leon",
     name: "León",
     state: "Guanajuato",
-    seoTitle: "Lavado de Tinacos y Cisternas en León Gto | Servicio Profesional",
-    seoDescription: "Servicio certificado de limpieza y desinfección de tinacos y aljibes en León Guanajuato. Eliminación de lodos, sarro y bacterias con equipo profesional.",
+    seoTitle: `Lavado de Tinacos y Cisternas en León Gto desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en León, Guanajuato desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de lodo y desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos leon gto",
       "lavado de aljibes leon",
@@ -339,8 +346,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "merida",
     name: "Mérida",
     state: "Yucatán",
-    seoTitle: "Lavado de Tinacos y Cisternas en Mérida | Retiro de Sarro y Cal",
-    seoDescription: "Servicio especializado en limpieza y desinfección de tinacos y cisternas en Mérida Yucatán. Eliminación de sarro kárstico, lama y bacterias.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Mérida desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Mérida desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de sarro y lama, con desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos merida",
       "lavado de cisternas merida yucatan",
@@ -411,8 +418,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "aguascalientes",
     name: "Aguascalientes",
     state: "Aguascalientes",
-    seoTitle: "Lavado de Tinacos y Cisternas en Aguascalientes | Servicio Profesional",
-    seoDescription: "Limpieza y desinfección profunda de tinacos y cisternas en Aguascalientes y Jesús María. Desinfección bactericida garantizada.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Aguascalientes desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Aguascalientes desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de lodo y desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos aguascalientes",
       "lavado de cisternas aguascalientes",
@@ -447,8 +454,8 @@ export const citiesData: Record<string, CitySEOData> = {
     slug: "cancun",
     name: "Cancún y Riviera Maya",
     state: "Quintana Roo",
-    seoTitle: "Lavado de Tinacos y Cisternas en Cancún y Playa del Carmen",
-    seoDescription: "Servicio profesional de limpieza y desinfección de tinacos y cisternas en Cancún, Puerto Morelos y Playa del Carmen. Eliminación de algas y sarro.",
+    seoTitle: `Lavado de Tinacos y Cisternas en Cancún desde ${DESDE.tinaco}`,
+    seoDescription: `Lavado y limpieza de tinacos en Cancún desde ${DESDE.tinaco} y cisternas desde ${DESDE.cisterna}. Retiro de algas, sarro y lodo, con desinfección. Sin anticipo: pagas al terminar.`,
     keywords: [
       "lavado de tinacos cancun",
       "lavado de cisternas cancun",
