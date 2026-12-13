@@ -89,6 +89,8 @@ foreach ($a in $articulos) {
       Write-Host "  + publicado  $($a.slug)" -ForegroundColor Green
     } else {
       if ($a.accion -eq 'nuevo') { $datos.image = $a.image }
+      # Reescrito de fondo: con la fecha de hoy, el sitemap le avisa a Google que cambió.
+      if ($a.renovarFecha) { $datos.date = $Fecha }
       Enviar 'PATCH' "/api/blog/$($a.slug)" $datos $token | Out-Null
       Write-Host "  ~ actualizado $($a.slug)" -ForegroundColor Cyan
     }
