@@ -31,7 +31,10 @@ pantalla.
 
 Segundos (mediana de 3 corridas). Celular de 412 × 823, build de producción servido en local.
 
-**4G de gama media** (1.6 Mbps, 150 ms, procesador 2× más lento; el perfil de PageSpeed en celular)
+**4G de gama media** (1.6 Mbps y 150 ms, la red que simula PageSpeed en celular; procesador 2× más lento)
+
+El procesador se frenó 2× y no 4× porque la computadora donde se midió ya es lenta; la tabla de 4× queda
+como caso desfavorable.
 
 | Página | FCP antes | FCP después | LCP antes | LCP después | CLS antes | CLS después |
 |---|---|---|---|---|---|---|
