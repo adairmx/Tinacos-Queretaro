@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, MapPin, X } from "lucide-react";
 import { citiesData } from "@shared/cities";
 
-const DISMISSED_KEY = "ciudad-sugerida:cerrada";
+export const DISMISSED_KEY = "ciudad-sugerida:cerrada";
 const QUERETARO = "queretaro";
 
 interface Suggestion {
@@ -26,7 +26,7 @@ function wasDismissed() {
 }
 
 /** El alto de la franja: dos renglones en celular, uno desde 640 px. El hueco apartado mide lo mismo. */
-const ALTO = "min-h-14 sm:min-h-10";
+export const ALTO = "min-h-14 sm:min-h-10";
 
 /**
  * Franja que ofrece la página de la ciudad desde donde se conecta la visita.

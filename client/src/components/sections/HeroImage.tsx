@@ -3,6 +3,10 @@ import heroBg640 from "@assets/generated_images/clean_blue_water_surface_backgro
 import heroBg960 from "@assets/generated_images/clean_blue_water_surface_background-960.webp";
 import heroBgFallback from "@assets/generated_images/clean_blue_water_surface_background.png";
 
+/** Las mismas medidas usa la precarga del HTML (`src/arranque.tsx`): así el navegador baja el archivo una sola vez. */
+export const FONDO_SRCSET = `${heroBg640} 640w, ${heroBg960} 960w, ${heroBg} 1024w`;
+export const FONDO_SIZES = "(max-width: 640px) 50vw, 100vw";
+
 /**
  * Foto de fondo del encabezado (portada y ciudades).
  *
@@ -16,8 +20,8 @@ export default function HeroImage({ alt }: { alt: string }) {
     <picture>
       <source
         type="image/webp"
-        srcSet={`${heroBg640} 640w, ${heroBg960} 960w, ${heroBg} 1024w`}
-        sizes="(max-width: 640px) 50vw, 100vw"
+        srcSet={FONDO_SRCSET}
+        sizes={FONDO_SIZES}
       />
       <img
         src={heroBgFallback}

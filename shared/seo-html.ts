@@ -2,10 +2,12 @@
  * Contenido de cada página en HTML simple, para los lectores que no ejecutan JavaScript
  * (GPTBot, PerplexityBot, ClaudeBot, la primera pasada de Googlebot y Bingbot).
  *
- * Va dentro de `<div id="root">` entre las marcas `<!--sin-js-->` y `<!--/sin-js-->`: React lo
+ * Aquí también se arma el "arranque": la primera pantalla que sí ve la gente mientras baja la app.
+ *
+ * El contenido para lectores va dentro de `<div id="root">` entre las marcas `<!--sin-js-->` y `<!--/sin-js-->`: React lo
  * reemplaza al arrancar, y a quien sí tiene JavaScript nunca se le muestra (ver `ESTILO_SIN_JS`).
  * Sólo lleva lo que la página ya dice; no es texto escondido distinto al que ve la gente.
- * Sólo lo usan el servidor y `vite-plugin-seo.ts`: no lo importes desde el navegador.
+ * Sólo lo usan el servidor y los plugins de Vite: no lo importes desde el navegador.
  */
 import { citiesData, type CitySEOData } from "./cities.js";
 import {
@@ -25,6 +27,11 @@ export const MARCA_INICIO = "<!--sin-js-->";
 export const MARCA_FIN = "<!--/sin-js-->";
 const BLOQUE = /<!--sin-js-->[\s\S]*?<!--\/sin-js-->/;
 
+const ARRANQUE_INICIO = "<!--arranque-->";
+const ARRANQUE_FIN = "<!--/arranque-->";
+const BLOQUE_ARRANQUE = /<!--arranque-->[\s\S]*?<!--\/arranque-->/;
+const PRECARGAS_ARRANQUE = /\s*<link[^>]*\sdata-arranque[^>]*>/g;
+
 /** En `<head>`: marca que hay JavaScript y oculta el contenido sin JS antes de que se pinte. */
 export const ESTILO_SIN_JS =
   '<script>document.documentElement.classList.add("js")</script>' +
@@ -35,6 +42,43 @@ export const escapar = (valor: string) => valor.replace(/[&<>"']/g, (c) => `&#${
 /** Cambia el contenido sin JS de una página ya armada (el de la portada) por otro. */
 export const conContenido = (html: string, contenido: string) =>
   html.replace(BLOQUE, () => `${MARCA_INICIO}${contenido}${MARCA_FIN}`);
+
+/**
+ * La primera pantalla que se ve mientras baja la app (la dibuja `client/src/arranque.tsx`). Va en un
+ * `<template>`: para quien lee el HTML sin ejecutarlo no existe (no hay un segundo título ni texto repetido).
+ * El script la pone en `#root` antes del primer dibujo, sólo si la dirección es la suya (`index.html` también
+ * se sirve en `/admin`). Los toques en sus enlaces se apuntan para que la medición los cuente al arrancar.
+ */
+function bloqueArranque(ruta: string, html: string) {
+  const script =
+    `(function(){var t=document.getElementById("arranque"),r=t.parentNode;` +
+    `if((location.pathname.replace(/\\/+$/,"")||"/")===${JSON.stringify(ruta).replace(/</g, "\\u003c")}){` +
+    `var n=t.content;try{if(localStorage.getItem("ciudad-sugerida:cerrada")==="1"){var h=n.querySelector("[data-hueco-ciudad]");h&&h.remove()}}catch(e){}` +
+    `var p=n.firstElementChild;p.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");a&&(window.__toques=window.__toques||[]).push(a)});` +
+    `r.appendChild(n)}t.remove()})()`;
+  return `<template id="arranque">${html}</template><script>${script}</script>`;
+}
+
+export interface Arranque {
+  /** Dirección de la página, sin diagonal final. */
+  ruta: string;
+  html: string;
+  /** `<link rel="preload" … data-arranque>` de lo que se ve en esa primera pantalla. */
+  precargas: string[];
+}
+
+/** Pone en la página la primera pantalla de `arranque` (o ninguna), en lugar de la que traiga. */
+export function conArranque(pagina: string, arranque?: Arranque) {
+  const bloque = arranque ? bloqueArranque(arranque.ruta, arranque.html) : "";
+  const html = pagina
+    .replace(PRECARGAS_ARRANQUE, "")
+    .replace(BLOQUE_ARRANQUE, () => `${ARRANQUE_INICIO}${bloque}${ARRANQUE_FIN}`);
+  if (!arranque) return html;
+  return html.replace("</head>", () => `  ${arranque.precargas.join("\n    ")}\n  </head>`);
+}
+
+/** Hueco vacío que deja `vite-plugin-seo.ts` después del contenido sin JavaScript. */
+export const SIN_ARRANQUE = `${ARRANQUE_INICIO}${ARRANQUE_FIN}`;
 
 const envolver = (cuerpo: string) =>
   `<div id="contenido-sin-js">${navegacion()}<main>${cuerpo}</main>${pie()}</div>`;

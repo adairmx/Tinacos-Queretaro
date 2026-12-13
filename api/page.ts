@@ -26,10 +26,12 @@ import {
   articuloHtml,
   blogHtml,
   ciudadHtml,
+  conArranque,
   conContenido,
   escapar,
   noEncontradaHtml,
   terminosHtml,
+  type Arranque,
 } from "../shared/seo-html.js";
 
 const SITE_NAME = "MonsterCo Lavado de Tinacos";
@@ -43,19 +45,67 @@ const PORTADA_LOCAL_TAGS =
 
 let cachedShell: string | undefined;
 
-async function loadShell(): Promise<string> {
-  if (cachedShell) return cachedShell;
-
+/** Un archivo del sitio ya construido. */
+async function archivoDelSitio(nombre: string) {
   // PAGE_SHELL_ORIGIN sólo sirve para probar en local contra el build (`dist/public`).
   const origin =
     process.env.PAGE_SHELL_ORIGIN ||
     (process.env.VERCEL_ENV === "production" || !process.env.VERCEL_URL ? SITE_URL : `https://${process.env.VERCEL_URL}`);
-  const response = await fetch(`${origin}/index.html`);
-  if (!response.ok) throw new Error(`index.html respondió ${response.status}`);
+  const response = await fetch(`${origin}/${nombre}`);
+  if (!response.ok) throw new Error(`${nombre} respondió ${response.status}`);
+  return response;
+}
 
-  cachedShell = await response.text();
+async function loadShell(): Promise<string> {
+  cachedShell ??= await (await archivoDelSitio("index.html")).text();
   return cachedShell;
 }
+
+/** Primeras pantallas dibujadas al construir el sitio (ver `vite-plugin-arranque.ts`). */
+interface Arranques {
+  /** Precarga de la foto de fondo del encabezado (portada y ciudades). */
+  fondo: string;
+  ciudades: Record<string, string>;
+  articulo: string;
+}
+
+let cachedArranques: Arranques | undefined;
+
+/** Si no se puede leer, la página sale igual que siempre: sólo tarda más en verse. */
+async function loadArranques(): Promise<Arranques | undefined> {
+  try {
+    cachedArranques ??= (await (await archivoDelSitio("arranque.json")).json()) as Arranques;
+  } catch (error) {
+    console.error("Arranque error:", error);
+  }
+  return cachedArranques;
+}
+
+/** La plantilla del artículo con sus datos, y la portada del artículo por delante. */
+function arranqueDeArticulo(arranques: Arranques | undefined, post: typeof blogPosts.$inferSelect): Arranque | undefined {
+  const datos: Record<string, string> = {
+    TITULO: post.title,
+    EXTRACTO: post.excerpt,
+    CATEGORIA: post.category,
+    FECHA: post.date,
+    MINUTOS: String(post.readingTime || ""),
+    IMAGEN: post.image,
+  };
+  // Si falta algo, la app acomodaría la pantalla distinto y brincaría: mejor sin primera pantalla.
+  if (!arranques || Object.values(datos).some((valor) => !valor)) return undefined;
+  return {
+    ruta: `/blog/${post.slug}`,
+    html: arranques.articulo.replace(/__AR_([A-Z]+)__/g, (marca, nombre) => (nombre in datos ? escapar(datos[nombre]) : marca)),
+    precargas: [`<link rel="preload" as="image" href="${escapar(post.image)}" fetchpriority="high" data-arranque />`],
+  };
+}
+
+/** Los datos del artículo dentro de la página: la app pinta con ellos sin esperar a `/api/blog/<slug>`. */
+const conDatosDeArticulo = (html: string, post: typeof blogPosts.$inferSelect) =>
+  html.replace(
+    "</body>",
+    () => `  <script type="application/json" id="datos-articulo">${JSON.stringify(post).replace(/</g, "\\u003c")}</script>\n  </body>`,
+  );
 
 interface Pagina {
   tags: string[];
@@ -65,9 +115,11 @@ interface Pagina {
   contenido: string;
   /** Las ciudades llevan su propia ubicación en las etiquetas geo. */
   geo?: string[];
+  /** La primera pantalla de la página (sustituye a la de la portada). */
+  arranque?: Arranque;
 }
 
-function render(shell: string, { tags, ld, contenido, geo = [] }: Pagina) {
+function render(shell: string, { tags, ld, contenido, geo = [], arranque }: Pagina) {
   const head = [
     ...tags,
     ...geo,
@@ -77,7 +129,7 @@ function render(shell: string, { tags, ld, contenido, geo = [] }: Pagina) {
     .replace(SOCIAL_AND_TITLE_TAGS, "")
     .replace(PORTADA_LOCAL_TAGS, "")
     .replace("</head>", `    ${head.join("\n    ")}\n  </head>`);
-  return conContenido(html, contenido);
+  return conArranque(conContenido(html, contenido), arranque);
 }
 
 function metaTags(title: string, description: string, url: string, image: string, type: "article" | "website" = "article") {
@@ -170,7 +222,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const citySlug = typeof req.query.city === "string" ? req.query.city : "";
   const city = Object.hasOwn(citiesData, citySlug) ? citiesData[citySlug] : undefined;
-  if (city) return sendHtml(res, 200, render(shell, cityPage(city)), CACHE_LARGO);
+  if (city) {
+    const arranques = await loadArranques();
+    const html = arranques?.ciudades[city.slug];
+    const arranque = html ? { ruta: `/${city.slug}`, html, precargas: [arranques!.fondo] } : undefined;
+    return sendHtml(res, 200, render(shell, { ...cityPage(city), arranque }), CACHE_LARGO);
+  }
 
   if (page === "terminos") return sendHtml(res, 200, render(shell, terminosPage()), CACHE_LARGO);
 
@@ -188,9 +245,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!slug) return sendHtml(res, 404, notFoundHtml, "no-store");
 
   try {
-    const [[post], otros] = await Promise.all([
+    const [[post], otros, arranques] = await Promise.all([
       db.select().from(blogPosts).where(eq(blogPosts.slug, slug)),
       resumenes().limit(8),
+      loadArranques(),
     ]);
     if (!post) return sendHtml(res, 404, notFoundHtml, "public, s-maxage=60");
 
@@ -204,8 +262,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ],
       ld: articuloLd(post),
       contenido: articuloHtml(post, markdownAHtml(post.content), otros),
+      arranque: arranqueDeArticulo(arranques, post),
     });
-    return sendHtml(res, 200, html, CACHE_BLOG);
+    return sendHtml(res, 200, conDatosDeArticulo(html, post), CACHE_BLOG);
   } catch (error) {
     // Una caída de la base de datos no debe parecerle un 404 a Google.
     // Sin datos de la portada: su canonical apuntaría al inicio en vez de a este artículo.

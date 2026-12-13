@@ -27,6 +27,7 @@ declare global {
     _fbq?: unknown;
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    __toques?: HTMLAnchorElement[];
   }
 }
 
@@ -127,6 +128,23 @@ export function lead(origen: string, extra: Datos = {}) {
   if (GOOGLE_ADS_LEAD) window.gtag?.("event", "conversion", { send_to: GOOGLE_ADS_LEAD, value: datos.value, currency: "MXN" });
 }
 
+/** Si el enlace es de WhatsApp o de llamada, lo cuenta como contacto. */
+function contarEnlace(enlace: HTMLAnchorElement) {
+  const href = enlace.href;
+  const boton = botonDelEnlace(enlace);
+  if (/wa\.me|api\.whatsapp\.com|whatsapp:\/\//i.test(href)) {
+    let texto = "";
+    try {
+      texto = new URL(href).searchParams.get("text") ?? "";
+    } catch {
+      /* enlace raro: se cuenta igual, sin paquete */
+    }
+    contacto("whatsapp", { paquete: paqueteDelTexto(texto + " " + enlace.innerText), boton });
+  } else if (href.startsWith("tel:")) {
+    contacto("telefono", { boton });
+  }
+}
+
 /** Carga los scripts y escucha los clics en botones de WhatsApp y de llamada de todo el sitio. */
 export function iniciarMedicion() {
   if (typeof window === "undefined") return;
@@ -134,24 +152,13 @@ export function iniciarMedicion() {
     iniciarMeta();
     iniciarGoogle();
   }
+  // Toques en la primera pantalla del HTML antes de que arrancara la app (ver `shared/seo-html.ts`).
+  (window.__toques ?? []).forEach(contarEnlace);
   document.addEventListener(
     "click",
     (evento) => {
       const enlace = (evento.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!enlace) return;
-      const href = enlace.href;
-      const boton = botonDelEnlace(enlace);
-      if (/wa\.me|api\.whatsapp\.com|whatsapp:\/\//i.test(href)) {
-        let texto = "";
-        try {
-          texto = new URL(href).searchParams.get("text") ?? "";
-        } catch {
-          /* enlace raro: se cuenta igual, sin paquete */
-        }
-        contacto("whatsapp", { paquete: paqueteDelTexto(texto + " " + enlace.innerText), boton });
-      } else if (href.startsWith("tel:")) {
-        contacto("telefono", { boton });
-      }
+      if (enlace) contarEnlace(enlace);
     },
     true,
   );

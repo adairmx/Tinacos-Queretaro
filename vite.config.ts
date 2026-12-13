@@ -6,6 +6,7 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { metaImagesPlugin } from "./vite-plugin-meta-images";
 import { seoPlugin } from "./vite-plugin-seo";
 import { precargaRutasPlugin } from "./vite-plugin-precarga-rutas";
+import { arranquePlugin } from "./vite-plugin-arranque";
 
 export default defineConfig({
   plugins: [
@@ -15,6 +16,7 @@ export default defineConfig({
     metaImagesPlugin(),
     seoPlugin(),
     precargaRutasPlugin(),
+    arranquePlugin(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [

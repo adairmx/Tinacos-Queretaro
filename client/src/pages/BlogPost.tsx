@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Calendar, Share2, Clock, ChevronRight } from "lucide-react";
 import Navbar from "@/components/sections/Navbar";
 import CitySuggestion from "@/components/CitySuggestion";
 import Footer from "@/components/sections/Footer";
@@ -10,6 +9,7 @@ import NotFound from "@/pages/not-found";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import AuthorProfile from "@/components/blog/AuthorProfile";
+import { EncabezadoArticulo, PortadaArticulo } from "@/components/blog/EncabezadoArticulo";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { AvisoEnArticulo, TarjetaServicio } from "@/components/blog/ServiceCta";
 import AdSenseBanner, { AD_SLOTS } from "@/components/blog/AdSenseBanner";
@@ -19,7 +19,6 @@ import type { Element, ElementContent } from "hast";
 import remarkGfm from "remark-gfm";
 import { useSeo } from "@/hooks/use-seo";
 import { articuloLd } from "@shared/seo";
-import { onCoverError } from "@/lib/coverImage";
 import { splitArticle } from "@/lib/splitArticle";
 import type { BlogPost as BlogPostType } from "@shared/schema";
 
@@ -279,67 +278,13 @@ export default function BlogPost() {
       <CitySuggestion reservarEspacio />
 
       <main className="flex-1">
-        {/* Encabezado */}
-        <header className="border-b border-slate-100 bg-gradient-to-b from-sky-50/80 to-background">
-          <div className="container mx-auto max-w-6xl px-4 pb-8 pt-8 md:pb-10 md:pt-12">
-            <nav className="mb-2 flex flex-wrap items-center gap-1.5 text-sm text-slate-500" aria-label="Ruta">
-              <Link to="/blog" className="inline-flex min-h-11 items-center font-medium hover:text-primary">
-                Blog
-              </Link>
-              {post.category && (
-                <>
-                  <ChevronRight className="h-3.5 w-3.5" />
-                  <span>{post.category}</span>
-                </>
-              )}
-            </nav>
-            <div className="max-w-3xl">
-              <h1 className="font-heading text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-5xl">
-                {post.title}
-              </h1>
-              {/* Sólo en celular (Adair lo pidió justo bajo el título, en la primera pantalla). Se monta sólo
-                  ahí y no se esconde con CSS: AdSense marca error si le piden llenar un espacio oculto. */}
-              {esCelular && <AdSenseBanner slot={AD_SLOTS.article1} variant="chico" className="mt-5" />}
-              {post.excerpt && <p className="mt-4 text-lg leading-relaxed text-slate-600 md:text-xl">{post.excerpt}</p>}
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
-                <span className="flex items-center gap-2 font-semibold text-slate-700">
-                  <img src="/favicon.png" alt="" className="h-7 w-7 rounded-full bg-white object-contain p-0.5 shadow-sm" />
-                  Equipo técnico MonsterCo
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4" /> {post.date}
-                </span>
-                {post.readingTime && (
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4" /> {post.readingTime} min de lectura
-                  </span>
-                )}
-                <button type="button" onClick={handleShare} className="flex min-h-11 items-center gap-1.5 font-medium hover:text-primary">
-                  <Share2 className="h-4 w-4" /> Compartir
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
+        <EncabezadoArticulo post={post} esCelular={esCelular} onShare={handleShare} />
 
         {/* Artículo + columna lateral */}
         <div className="container mx-auto max-w-6xl px-4 py-10 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           {/* ~70 caracteres por línea: lo más cómodo para leer de corrido. */}
           <article className="mx-auto min-w-0 max-w-[44rem] lg:mx-0">
-            {/* La portada suele traer el título escrito, que ya está arriba: en celular se recorta a una
-                franja (queda el título, sin la etiqueta ni la firma) para no gastar media pantalla. El marco
-                con su proporción aparta el espacio antes de que cargue la imagen. */}
-            <div className="mb-10 aspect-[3/1] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-lg sm:aspect-video">
-              <img
-                src={post.image}
-                alt={post.title}
-                width={1200}
-                height={675}
-                fetchPriority="high"
-                onError={onCoverError}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <PortadaArticulo post={post} />
 
             <TableOfContents variant="movil" />
 
