@@ -1,9 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { desc, eq } from "drizzle-orm";
 import { micromark } from "micromark";
 import { gfm, gfmHtml } from "micromark-extension-gfm";
-import { db } from "./_lib/db.js";
-import { blogPosts } from "../shared/schema.js";
+import { articulo, resumenes } from "./_lib/lecturas.js";
+import type { BlogPost, ResumenArticulo } from "../shared/schema.js";
 import { citiesData, type CitySEOData } from "../shared/cities.js";
 import {
   DESCRIPCION_BLOG,
@@ -66,7 +65,9 @@ interface Arranques {
   /** Precarga de la foto de fondo del encabezado (portada y ciudades). */
   fondo: string;
   ciudades: Record<string, string>;
+  /** Con marcas `__AR_…__`, igual que `blog` (marcas del artículo destacado). */
   articulo: string;
+  blog: string;
 }
 
 let cachedArranques: Arranques | undefined;
@@ -81,8 +82,19 @@ async function loadArranques(): Promise<Arranques | undefined> {
   return cachedArranques;
 }
 
+/** Llena las marcas de una plantilla con los datos de un artículo, con su foto por delante. */
+function arranqueConDatos(ruta: string, plantilla: string | undefined, datos: Record<string, string>): Arranque | undefined {
+  // Si falta algo, la app acomodaría la pantalla distinto y brincaría: mejor sin primera pantalla.
+  if (!plantilla || Object.values(datos).some((valor) => !valor)) return undefined;
+  return {
+    ruta,
+    html: plantilla.replace(/__AR_([A-Z]+)__/g, (marca, nombre) => (nombre in datos ? escapar(datos[nombre]) : marca)),
+    precargas: [`<link rel="preload" as="image" href="${escapar(datos.IMAGEN)}" fetchpriority="high" data-arranque />`],
+  };
+}
+
 /** La plantilla del artículo con sus datos, y la portada del artículo por delante. */
-function arranqueDeArticulo(arranques: Arranques | undefined, post: typeof blogPosts.$inferSelect): Arranque | undefined {
+function arranqueDeArticulo(arranques: Arranques | undefined, post: BlogPost): Arranque | undefined {
   const datos: Record<string, string> = {
     TITULO: post.title,
     EXTRACTO: post.excerpt,
@@ -91,20 +103,33 @@ function arranqueDeArticulo(arranques: Arranques | undefined, post: typeof blogP
     MINUTOS: String(post.readingTime || ""),
     IMAGEN: post.image,
   };
-  // Si falta algo, la app acomodaría la pantalla distinto y brincaría: mejor sin primera pantalla.
-  if (!arranques || Object.values(datos).some((valor) => !valor)) return undefined;
-  return {
-    ruta: `/blog/${post.slug}`,
-    html: arranques.articulo.replace(/__AR_([A-Z]+)__/g, (marca, nombre) => (nombre in datos ? escapar(datos[nombre]) : marca)),
-    precargas: [`<link rel="preload" as="image" href="${escapar(post.image)}" fetchpriority="high" data-arranque />`],
-  };
+  return arranqueConDatos(`/blog/${post.slug}`, arranques?.articulo, datos);
+}
+
+/** La lista del blog, con su artículo destacado (el más nuevo). */
+function arranqueDeBlog(arranques: Arranques | undefined, [post]: ResumenArticulo[]): Arranque | undefined {
+  if (!post) return undefined;
+  return arranqueConDatos("/blog", arranques?.blog, {
+    SLUG: post.slug,
+    TITULO: post.title,
+    EXTRACTO: post.excerpt,
+    MINUTOS: String(post.readingTime || ""),
+    IMAGEN: post.image,
+  });
 }
 
 /** Los datos del artículo dentro de la página: la app pinta con ellos sin esperar a `/api/blog/<slug>`. */
-const conDatosDeArticulo = (html: string, post: typeof blogPosts.$inferSelect) =>
+const conDatosDeArticulo = (html: string, post: BlogPost) =>
   html.replace(
     "</body>",
     () => `  <script type="application/json" id="datos-articulo">${JSON.stringify(post).replace(/</g, "\\u003c")}</script>\n  </body>`,
+  );
+
+/** Lo mismo para la lista del blog: las tarjetas, sin el texto de los artículos. */
+const conDatosDeBlog = (html: string, posts: unknown[]) =>
+  html.replace(
+    "</body>",
+    () => `  <script type="application/json" id="datos-blog">${JSON.stringify(posts).replace(/</g, "\\u003c")}</script>\n  </body>`,
   );
 
 interface Pagina {
@@ -192,12 +217,6 @@ function terminosPage(): Pagina {
   };
 }
 
-const resumenes = () =>
-  db
-    .select({ slug: blogPosts.slug, title: blogPosts.title, excerpt: blogPosts.excerpt, date: blogPosts.date })
-    .from(blogPosts)
-    .orderBy(desc(blogPosts.createdAt));
-
 /** Markdown del artículo → HTML (con tablas). El HTML crudo dentro del texto se escapa. */
 const markdownAHtml = (md: string) => micromark(md, { extensions: [gfm()], htmlExtensions: [gfmHtml()] });
 
@@ -234,8 +253,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (page === "blog") {
     const tags = metaTags(TITULO_BLOG, DESCRIPCION_BLOG, `${SITE_URL}/blog`, NEGOCIO.imagen, "website");
     try {
-      const posts = await resumenes();
-      return sendHtml(res, 200, render(shell, { tags, ld: blogLd(posts), contenido: blogHtml(posts) }), CACHE_BLOG);
+      const [posts, arranques] = await Promise.all([resumenes(), loadArranques()]);
+      const arranque = arranqueDeBlog(arranques, posts);
+      const html = render(shell, { tags, ld: blogLd(posts), contenido: blogHtml(posts), arranque });
+      return sendHtml(res, 200, conDatosDeBlog(html, posts), CACHE_BLOG);
     } catch (error) {
       console.error("Blog render error:", error);
       return sendHtml(res, 200, render(shell, { tags, ld: blogLd([]), contenido: blogHtml([]) }), "no-store");
@@ -245,12 +266,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!slug) return sendHtml(res, 404, notFoundHtml, "no-store");
 
   try {
-    const [[post], otros, arranques] = await Promise.all([
-      db.select().from(blogPosts).where(eq(blogPosts.slug, slug)),
-      resumenes().limit(8),
-      loadArranques(),
-    ]);
-    if (!post) return sendHtml(res, 404, notFoundHtml, "public, s-maxage=60");
+    const [post, lista, arranques] = await Promise.all([articulo(slug), resumenes(), loadArranques()]);
+    const otros = lista.slice(0, 8);
+    if (!post || post.slug !== slug) return sendHtml(res, 404, notFoundHtml, "public, s-maxage=60");
 
     const url = `${SITE_URL}/blog/${post.slug}`;
     const { publicado, modificado } = fechasArticulo(post);

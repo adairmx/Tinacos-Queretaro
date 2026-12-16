@@ -18,6 +18,7 @@ import type { Components } from "react-markdown";
 import type { Element, ElementContent } from "hast";
 import remarkGfm from "remark-gfm";
 import { useSeo } from "@/hooks/use-seo";
+import { useResumenes } from "@/hooks/use-resumenes";
 import { articuloLd } from "@shared/seo";
 import { splitArticle } from "@/lib/splitArticle";
 import type { BlogPost as BlogPostType } from "@shared/schema";
@@ -213,9 +214,7 @@ export default function BlogPost() {
   });
   const noExiste = esNoEncontrado(error);
 
-  const { data: allPosts = [] } = useQuery<BlogPostType[]>({
-    queryKey: ["/api/blog"],
-  });
+  const { data: allPosts = [] } = useResumenes();
 
   const esCelular = useEsCelular();
 

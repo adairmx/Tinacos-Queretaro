@@ -6,11 +6,11 @@ import react from "@vitejs/plugin-react";
 import { conArranque } from "./shared/seo-html";
 
 /**
- * Pinta al construir el sitio la primera pantalla de la portada, las ciudades y los artículos
+ * Pinta al construir el sitio la primera pantalla de la portada, las ciudades, el blog y los artículos
  * (`client/src/arranque.tsx`), para que el celular la vea sin esperar al JavaScript:
  *
  * - la de la portada queda dentro de `dist/public/index.html`;
- * - las de las ciudades y la plantilla de los artículos, en `dist/public/arranque.json`, que lee `api/page.ts`.
+ * - las de las ciudades y las plantillas del blog y de los artículos, en `dist/public/arranque.json`, que lee `api/page.ts`.
  *
  * Los componentes se construyen aparte para Node, con los mismos alias: así las imágenes salen con la misma
  * dirección (con su huella) que en el sitio.
@@ -58,6 +58,7 @@ export function arranquePlugin(): Plugin {
             `imagesizes="${paginas.FONDO_SIZES}" fetchpriority="high" data-arranque />`,
           ciudades: paginas.ciudades() as Record<string, string>,
           articulo: paginas.articulo() as string,
+          blog: paginas.blog() as string,
         };
         fs.writeFileSync(path.join(salida, "arranque.json"), JSON.stringify(datos));
 

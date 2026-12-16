@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import { onCoverError } from "@/lib/coverImage";
-import type { BlogPost } from "@shared/schema";
+import type { ResumenArticulo } from "@shared/schema";
 
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post }: { post: ResumenArticulo }) {
   return (
     <Link
       to={`/blog/${post.slug}`}

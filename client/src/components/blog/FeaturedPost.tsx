@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import { onCoverError } from "@/lib/coverImage";
-import type { BlogPost } from "@shared/schema";
+import type { ResumenArticulo } from "@shared/schema";
 
-export function FeaturedPost({ post }: { post: BlogPost }) {
+export function FeaturedPost({ post }: { post: Pick<ResumenArticulo, "slug" | "title" | "excerpt" | "image" | "readingTime"> }) {
   return (
     <Link
       to={`/blog/${post.slug}`}
@@ -13,6 +13,7 @@ export function FeaturedPost({ post }: { post: BlogPost }) {
         <img
           src={post.image}
           alt={post.title}
+          fetchPriority="high"
           onError={onCoverError}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />

@@ -124,6 +124,8 @@ export const insertBlogPostSchema = createInsertSchema(blogPosts).omit({
 });
 export const selectBlogPostSchema = createSelectSchema(blogPosts);
 export type BlogPost = typeof blogPosts.$inferSelect;
+/** Un artículo sin su texto, para las tarjetas (`/api/blog?resumen=1`). */
+export type ResumenArticulo = Omit<BlogPost, "content">;
 export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
 
 export const insertAuthorSchema = createInsertSchema(authors).omit({ 

@@ -1,10 +1,10 @@
 import { useMemo } from "react";
 import { BlogCard } from "./BlogCard";
-import type { BlogPost } from "@shared/schema";
+import type { ResumenArticulo } from "@shared/schema";
 
 interface RelatedPostsProps {
-  currentPost: BlogPost;
-  allPosts: BlogPost[];
+  currentPost: ResumenArticulo;
+  allPosts: ResumenArticulo[];
 }
 
 export function RelatedPosts({ currentPost, allPosts }: RelatedPostsProps) {

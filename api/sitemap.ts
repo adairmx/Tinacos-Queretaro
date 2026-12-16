@@ -1,7 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { desc } from "drizzle-orm";
-import { db } from "./_lib/db.js";
-import { blogPosts } from "../shared/schema.js";
+import { resumenes } from "./_lib/lecturas.js";
 import { citiesData } from "../shared/cities.js";
 import { CONTENIDO_ACTUALIZADO, SITE_URL, fechasArticulo } from "../shared/seo.js";
 
@@ -15,10 +13,7 @@ const entrada = (loc: string, lastmod: string, changefreq: string, priority: str
 /** Portada, blog, las 12 ciudades, términos y todos los artículos, cada uno con su última modificación. */
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
   try {
-    const posts = await db
-      .select({ slug: blogPosts.slug, date: blogPosts.date, createdAt: blogPosts.createdAt })
-      .from(blogPosts)
-      .orderBy(desc(blogPosts.createdAt));
+    const posts = await resumenes();
 
     const articulos = posts.map((post) => ({ slug: post.slug, lastmod: fechasArticulo(post).modificado }));
     const ultimoArticulo = articulos.reduce((max, a) => (a.lastmod > max ? a.lastmod : max), CONTENIDO_ACTUALIZADO);

@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { eq, or } from "drizzle-orm";
 import { db } from "../_lib/db.js";
 import { requireAdmin } from "../_lib/auth.js";
+import { articulo, renovarBlog } from "../_lib/lecturas.js";
 import { waitUntil } from "@vercel/functions";
 import { blogPosts, insertBlogPostSchema } from "../../shared/schema.js";
 import { avisarIndexNow, urlsDeArticulo } from "../../shared/indexnow.js";
@@ -17,11 +18,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     if (req.method === "GET") {
-      const [post] = await db
-        .select()
-        .from(blogPosts)
-        .where(or(eq(blogPosts.id, identifier), eq(blogPosts.slug, identifier)));
-      
+      const post = await articulo(identifier);
+
       if (!post) {
         return res.status(404).json({ error: "Post not found" });
       }
@@ -46,6 +44,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           message: `No se encontró el artículo con ID o Slug: [${identifier}]`
         });
       }
+      await renovarBlog(post.slug, anterior?.slug);
       waitUntil(avisarIndexNow(urlsDeArticulo(post.slug, anterior?.slug)));
       return res.status(200).json(post);
     }
@@ -57,6 +56,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       await db
         .delete(blogPosts)
         .where(or(eq(blogPosts.id, identifier), eq(blogPosts.slug, identifier)));
+      await renovarBlog(borrado?.slug);
       return res.status(204).send(null);
     }
 

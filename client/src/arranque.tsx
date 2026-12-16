@@ -1,5 +1,5 @@
 /**
- * La primera pantalla de la portada, de cada ciudad y de un artículo, dibujada al construir el sitio con
+ * La primera pantalla de la portada, de cada ciudad, del blog y de un artículo, dibujada al construir el sitio con
  * los mismos componentes que usa la app. Va dentro del HTML para que se vea en cuanto llega la hoja de
  * estilo, sin esperar a que baje y corra todo el JavaScript; la app la reemplaza al arrancar.
  *
@@ -17,6 +17,8 @@ import HeroClassic from "@/components/sections/HeroClassic";
 import HeroCiudad from "@/components/sections/HeroCiudad";
 import MobileActionFooter from "@/components/sections/MobileActionFooter";
 import { EncabezadoArticulo, PortadaArticulo } from "@/components/blog/EncabezadoArticulo";
+import { EncabezadoBlog, FiltroCategorias } from "@/components/blog/EncabezadoBlog";
+import { FeaturedPost } from "@/components/blog/FeaturedPost";
 
 export { FONDO_SIZES, FONDO_SRCSET } from "@/components/sections/HeroImage";
 
@@ -74,6 +76,33 @@ export const articulo = () =>
           <article className="mx-auto min-w-0 max-w-[44rem] lg:mx-0">
             <PortadaArticulo post={{ title: "__AR_TITULO__", image: "__AR_IMAGEN__" }} />
           </article>
+        </div>
+      </main>
+    </div>,
+  );
+
+/**
+ * La lista del blog, con marcas para el artículo destacado. De las categorías sólo sale «Todo»: las demás van
+ * en el mismo renglón y la app las agrega sin mover nada.
+ */
+export const blog = () =>
+  dibujar(
+    "/blog",
+    <div className="flex min-h-screen flex-col bg-background font-sans">
+      <Navbar />
+      <main className="flex-1">
+        <EncabezadoBlog busqueda="" onBuscar={() => undefined} />
+        <div className="container mx-auto max-w-6xl px-4 py-10 md:py-12">
+          <FiltroCategorias categorias={[]} activa={null} onElegir={() => undefined} />
+          <FeaturedPost
+            post={{
+              slug: "__AR_SLUG__",
+              title: "__AR_TITULO__",
+              excerpt: "__AR_EXTRACTO__",
+              image: "__AR_IMAGEN__",
+              readingTime: "__AR_MINUTOS__" as unknown as number,
+            }}
+          />
         </div>
       </main>
     </div>,

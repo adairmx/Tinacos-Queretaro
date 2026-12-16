@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import { precargarRuta } from "./rutas-diferidas";
 import { queryClient } from "./lib/queryClient";
+import { CLAVE_RESUMENES } from "./hooks/use-resumenes";
 import "./fuentes.css";
 import "./index.css";
 import { iniciarMedicion } from "./lib/medicion";
@@ -15,6 +16,9 @@ if (datos) {
   const post = JSON.parse(datos) as { slug: string };
   queryClient.setQueryData([`/api/blog/${post.slug}`], post);
 }
+// Y en la lista del blog, las tarjetas.
+const lista = document.getElementById("datos-blog")?.textContent;
+if (lista) queryClient.setQueryData(CLAVE_RESUMENES, JSON.parse(lista));
 
 const contenedor = document.getElementById("root")!;
 // ¿Ya se está viendo la primera pantalla que venía en el HTML? (`shared/seo-html.ts`)

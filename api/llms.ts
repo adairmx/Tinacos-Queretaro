@@ -1,7 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { desc } from "drizzle-orm";
-import { db } from "./_lib/db.js";
-import { blogPosts } from "../shared/schema.js";
+import { articulos } from "./_lib/lecturas.js";
 import { citiesData } from "../shared/cities.js";
 import { PUNTO_CERO, RADIO_KM } from "../shared/terminos.js";
 import { FAQ_PORTADA, NEGOCIO, PRECIOS, QUERETARO, SITE_URL, nombreCiudad, pesos } from "../shared/seo.js";
@@ -69,16 +67,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const completo = req.query.full === "1";
   let posts: Articulo[] = [];
   try {
-    posts = await db
-      .select({
-        slug: blogPosts.slug,
-        title: blogPosts.title,
-        excerpt: blogPosts.excerpt,
-        content: blogPosts.content,
-        date: blogPosts.date,
-      })
-      .from(blogPosts)
-      .orderBy(desc(blogPosts.createdAt));
+    posts = await articulos();
   } catch (error) {
     // Sin la base de datos se entrega igual lo esencial del negocio.
     console.error("llms.txt sin artículos:", error);

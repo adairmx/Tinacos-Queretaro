@@ -105,3 +105,23 @@ artículo llega a ser el LCP y bajó de 3.1 a 1.2–1.5 s.
   `api/page.ts`.
 - Antes de que llegue el JavaScript, los enlaces (WhatsApp, llamar, menú del logo) ya funcionan; el botón
   del menú, el selector de ciudad y el selector de servicio todavía no.
+
+## Lista del blog (16 dic 2026)
+
+La lista ya también trae su primera pantalla en el HTML (encabezado y artículo destacado, `EncabezadoBlog` y
+`FeaturedPost`) y las tarjetas dentro de la página. `/api/blog?resumen=1` manda los artículos sin su texto:
+11 KB en vez de 215 KB comprimidos. La usan la lista y los «Artículos relacionados» de cada artículo. La lista
+completa sólo se baja al usar el buscador, que busca también dentro del texto.
+
+LCP en segundos, misma prueba de arriba (mediana de 3, procesador 2×):
+
+| Pantalla | 4G antes | 4G después | 3G lento antes | 3G lento después | CLS antes → después |
+|---|---|---|---|---|---|
+| 412 × 823 | 1.95 | **1.23** | 5.39 | **3.28** | 0.057 → 0.001 |
+| 412 × 915 | 5.56 | **2.76** | 5.44 | 8.29 | 0.054 → 0.001 |
+
+En 412 × 915 con 3G lento la pantalla se ve antes (3.28 s contra 5.44 s), pero Chrome vuelve a contar la foto
+del destacado cuando arranca la app y por eso el LCP sale más alto. Con las barras del navegador casi ningún
+celular muestra 915 px de alto.
+
+Adelantar la foto sin pintar el encabezado en el HTML empeoraba: le quitaba red al JavaScript (2.46 s en 4G).
