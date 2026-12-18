@@ -82,6 +82,20 @@ export default function Footer() {
             <span className="mx-2 text-slate-600">•</span>
             <a href="/terminos#privacidad" className="inline-flex min-h-11 items-center px-1 hover:text-white transition-colors">Aviso de privacidad</a>
           </p>
+          <p className="mt-3 text-[11px] leading-relaxed text-slate-500 break-words">
+            Desarrollado con precisión quirúrgica, los más altos estándares y desbordante pasión
+            por{" "}
+            <a
+              href="https://goinvictvs.com"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-slate-400 hover:text-white hover:underline"
+            >
+              Invictvs
+            </a>{" "}
+            — Desarrollando
+            mundos nuevos desde 2013
+          </p>
         </div>
       </div>
     </footer>
